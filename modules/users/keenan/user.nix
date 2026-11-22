@@ -4,7 +4,6 @@
       {
         lib,
         config,
-        pkgs,
         ...
       }:
       let
@@ -12,20 +11,6 @@
       in
       {
         config = {
-          home-manager.users.${config.my.user}.programs =
-            let
-              githubToken = ''
-                if GITHUB_TOKEN="$(env -u GITHUB_TOKEN ${lib.getExe pkgs.gh} auth token 2>/dev/null)"; then
-                  export GITHUB_TOKEN
-                else
-                  unset GITHUB_TOKEN
-                fi
-              '';
-            in
-            {
-              bash.initExtra = githubToken;
-              zsh.initContent = githubToken;
-            };
           sops.secrets."users/${config.my.user}/password" = {
             neededForUsers = true;
             sopsFile = ../../../assets/secrets/nixos.yaml;

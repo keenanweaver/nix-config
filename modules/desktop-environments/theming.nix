@@ -141,6 +141,7 @@ in
             ];
             pointerCursor.enable = true;
             sessionVariables = {
+              GTK_THEME = "Catppuccin-GTK-Lavender-Dark";
               GTK_USE_PORTAL = "1";
               LS_COLORS = "$(${lib.getExe pkgs.vivid} generate catppuccin-${flavor-lower})";
               XCURSOR_NAME = cursor-theme;
@@ -154,13 +155,6 @@ in
             halloy.settings.font = {
               family = mono-font;
               size = 20;
-            };
-            helix = {
-              settings.theme = lib.mkForce "catppuccin_transparent";
-              themes.catppuccin_transparent = {
-                inherits = "catppuccin-${flavor-lower}";
-                "ui.background" = "none";
-              };
             };
             lazygit.settings.gui = {
               border = "single";
