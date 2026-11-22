@@ -6,7 +6,6 @@
         {
           config,
           pkgs,
-          osConfig,
           ...
         }:
         {
@@ -48,30 +47,37 @@
                 cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release ..
                 make && sudo make install
                 popd
+              elif [[ "$CONTAINER_ID" =~ ^cachyos ]]; then
+                sudo pacman -Syu --needed --noconfirm \
+                  breeze                              \
+                  cachyos-gaming-meta                 \
+                  kde-gtk-config                      \
+                  lib32-mesa                          \
+                  lib32-vulkan-radeon                 \
+                  mesa                                \
+                  plasma-integration                  \
+                  vulkan-radeon
               fi
             '')
           ];
           programs =
             let
-              custompath = ''
+              exodosPath = ''
                 if [ "''${CONTAINER_ID:-}" = "exodos" ]; then
-                    PATH=${config.xdg.dataHome}/distrobox/exodos/dosbox:${config.xdg.dataHome}/distrobox/exodos/dbgl:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/opt/rocm/bin:/var/lib/flatpak/exports/bin:${config.home.homeDirectory}/.local/share/flatpak/exports/bin:${config.home.homeDirectory}/.bin:${config.home.homeDirectory}/.local/bin:${config.home.homeDirectory}/bin:/run/wrappers/bin:${config.home.homeDirectory}/.nix-profile/bin:/nix/profile/bin:${config.home.homeDirectory}/.local/state/nix/profile/bin:/etc/profiles/per-user/${osConfig.my.user}/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:${config.home.homeDirectory}/.config/zsh/plugins/cd-ls:${config.home.homeDirectory}/.config/zsh/plugins/zsh-fast-syntax-highlighting:${config.home.homeDirectory}/.config/zsh/plugins/nix-zsh-completions
-                fi'';
+                  PATH="${config.xdg.dataHome}/distrobox/exodos/dosbox:${config.xdg.dataHome}/distrobox/exodos/dbgl:$PATH"
+                fi
+              '';
             in
             {
-              bash.initExtra = lib.mkAfter ''
-                ${custompath}
-              '';
-              distrobox = {
-                containers.exodos = {
+              bash.initExtra = lib.mkAfter exodosPath;
+              distrobox.containers = {
+                cachyos.image = "docker.io/cachyos/cachyos:latest";
+                exodos = {
                   image = "docker.io/library/ubuntu:24.04";
                   init = true;
                 };
-                settings.container_additional_volumes = "/nix/store:/nix/store:ro /etc/profiles/per-user:/etc/profiles/per-user:ro /etc/static/profiles/per-user:/etc/static/profiles/per-user:ro";
               };
-              zsh.initContent = lib.mkAfter ''
-                ${custompath}
-              '';
+              zsh.initContent = lib.mkAfter exodosPath;
             };
         };
     };

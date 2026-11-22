@@ -42,6 +42,7 @@
         gpu = "9070XT";
         pciDev = "0000:08:00.0";
         primaryMonitor = "HDMI-1";
+        subpixelLayout = "none";
       };
       services.nixos-plymouth.enable = false;
       system.stateVersion = "26.05";

@@ -44,6 +44,20 @@
             kscreen output name of the primary display, e.g. "DP-1". Used for
             HDR/VRR/WCG queries and Sunshine mode switching.
           '';
+          subpixelLayout =
+            mkFact
+              (lib.types.enum [
+                "rgb"
+                "bgr"
+                "vrgb"
+                "vbgr"
+                "none"
+              ])
+              "rgb"
+              ''
+                Subpixel order of the primary display for font antialiasing. Use "none"
+                for grayscale on panels without an RGB stripe, such as QD-OLED and WOLED.
+              '';
           wineCpuTopology = mkStrFact ''
             Wine's WINE_CPU_TOPOLOGY ("<count>:<cpu,cpu,...>"), e.g. to keep games on the
             V-Cache CCD. Empty leaves it unset.

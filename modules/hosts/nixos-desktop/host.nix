@@ -66,6 +66,7 @@ in
         lanInterface = "enp10s0";
         pciDev = "0000:03:00.0";
         primaryMonitor = "DP-1";
+        subpixelLayout = "none";
         wineCpuTopology = "14:1,2,3,4,5,6,7,17,18,19,20,21,22,23";
         ztAdapter = "zt6ntckupu";
         ztConcurrency = 16;

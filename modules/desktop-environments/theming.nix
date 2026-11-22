@@ -35,6 +35,7 @@ in
           lib,
           config,
           pkgs,
+          osConfig,
           ...
         }:
         let
@@ -87,7 +88,7 @@ in
               size = 24;
             };
             font = {
-              package = pkgs.inter;
+              package = pkgs.geist-font;
               name = sans-font;
               size = 12;
             };
@@ -104,21 +105,20 @@ in
               gtk-toolbar-style = "3";
               gtk-xft-antialias = 1;
               gtk-xft-hinting = 1;
-              gtk-xft-hintstyle = "hintslight";
-              gtk-xft-rgba = "rgb";
+              gtk-xft-hintstyle = "hint${osConfig.fonts.fontconfig.hinting.style}";
+              gtk-xft-rgba = osConfig.fonts.fontconfig.subpixel.rgba;
             };
             gtk4.extraConfig = {
               gtk-decoration-layout = "icon:minimize,maximize,close";
               gtk-enable-animations = true;
               gtk-font-rendering = "manual";
-              gtk-hint-font-metrics = true;
               gtk-primary-button-warps-slider = true;
               gtk-sound-theme-name = "ocean";
               gtk-theme-name = "Catppuccin-GTK-${accent-upper}-Dark";
               gtk-xft-antialias = 1;
               gtk-xft-hinting = 1;
-              gtk-xft-hintstyle = "hintslight";
-              gtk-xft-rgba = "rgb";
+              gtk-xft-hintstyle = "hint${osConfig.fonts.fontconfig.hinting.style}";
+              gtk-xft-rgba = osConfig.fonts.fontconfig.subpixel.rgba;
             };
             theme.name = "Adwaita";
           };
@@ -226,7 +226,13 @@ in
               };
             };
             plasma = {
-              configFile.kdeglobals.KDE.widgetStyle = "Darkly";
+              configFile.kdeglobals = {
+                General = {
+                  XftHintStyle = "hint${osConfig.fonts.fontconfig.hinting.style}";
+                  XftSubPixel = osConfig.fonts.fontconfig.subpixel.rgba;
+                };
+                KDE.widgetStyle = "Darkly";
+              };
               fonts = {
                 fixedWidth = {
                   family = mono-font;
@@ -418,6 +424,7 @@ in
       mono-font = "GeistMono Nerd Font";
       mono-size = 14;
       sans-font = "Geist";
+      serif-font = "Geist Serif";
       wallpaper = "${../../assets/theming/wallpapers/puffy-stars.jpg}";
       wallpaper-secondary = "${../../assets/theming/wallpapers/dark-waves.jpg}";
     };
