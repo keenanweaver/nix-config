@@ -7,7 +7,7 @@
         home = {
           packages = with pkgs; [
             amdgpu_top
-            nvtopPackages.amd
+            nvtop
           ];
           sessionVariables = {
             # https://wiki.cachyos.org/configuration/gaming/#increase-maximum-shader-cache-size

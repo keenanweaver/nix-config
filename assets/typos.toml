@@ -5,6 +5,7 @@ extend-ignore-re = [
   # GoldSrc mod manifest and 7-Zip's bare-listing flag
   "liblist\\\\?\\.gam\\b",
   "7zz l -ba\\b",
+  "Noice",
 ]
 
 [default.extend-identifiers]

@@ -71,8 +71,8 @@
                     pkgs.kdePackages.qttools
                   ];
                   text = ''
-                    if [[ "$(scxctl get 2>/dev/null)" != *"Cake in LowLatency"* ]]; then
-                      scxctl start --sched scx_cake --mode gaming
+                    if [[ "$(scxctl get 2>/dev/null)" != *Cake* ]]; then
+                      scxctl start --sched scx_cake
                     fi
 
                     notify-send -t 3000 -u low "" \

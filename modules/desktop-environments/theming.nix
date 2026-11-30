@@ -344,20 +344,48 @@ in
             "catppuccin/nvim",
             name = "catppuccin",
             lazy = true,
+            opts = {
+              flavour = "${flavor-lower}",
+              transparent_background = true,
+              float = {
+                transparent = true,
+              },
+              custom_highlights = function(colors)
+                local accent = colors.${accent-lower}
+                return {
+                  BlinkCmpMenuBorder = { fg = accent },
+                  FloatBorder = { fg = accent },
+                  NoiceConfirmBorder = { fg = accent },
+                  PmenuBorder = { fg = accent },
+                  SnacksDashboardDesc = { fg = accent },
+                  SnacksDashboardHeader = { fg = accent },
+                  SnacksPickerMatch = { fg = accent },
+                  Title = { fg = accent, style = { "bold" } },
+                  WhichKeyGroup = { fg = accent },
+                }
+              end,
+              integrations = {
+                lualine = {
+                  all = function(colors)
+                    local accent = colors.${accent-lower}
+                    return {
+                      normal = {
+                        a = { bg = accent },
+                        b = { fg = accent },
+                      },
+                      inactive = {
+                        a = { fg = accent },
+                      },
+                    }
+                  end,
+                },
+              },
+            },
           },
           {
             "LazyVim/LazyVim",
             opts = {
-              colorscheme = function()
-                require("catppuccin").setup({
-                  flavour = "${flavor-lower}",
-                  transparent_background = true,
-                  float = {
-                    transparent = true,
-                  },
-                })
-                vim.cmd.colorscheme("catppuccin")
-              end,
+              colorscheme = "catppuccin-${flavor-lower}",
             },
           },
         }

@@ -22,7 +22,7 @@
       (lib.mkIf config.programs.distrobox.enable {
         home = {
           activation.distroboxDesktopEntries = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-            grep -lsE '/nix/store/[a-z0-9]{32}-distrobox-' ${config.xdg.dataHome}/applications/*.desktop | while read -r f; do
+            { grep -lsE '/nix/store/[a-z0-9]{32}-distrobox-' ${config.xdg.dataHome}/applications/*.desktop || :; } | while read -r f; do
               run sed -i -E 's|/nix/store/[a-z0-9]{32}-distrobox-[^/]+/bin/|${config.home.profileDirectory}/bin/|g' "$f"
             done
           '';

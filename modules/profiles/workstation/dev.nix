@@ -20,6 +20,7 @@
         nvd
         optnix
         powershell
+        regex-tui
         seer
         shellcheck
         shellharden

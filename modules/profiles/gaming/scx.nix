@@ -11,16 +11,7 @@
     '';
     services.scx-loader = {
       enable = true;
-      config.scheds.scx_cake = {
-        gaming_mode = [
-          "--profile"
-          "gaming"
-        ];
-        lowlatency_mode = [
-          "--profile"
-          "esports"
-        ];
-      };
+      config.default_mode = "Auto";
     };
   };
 }

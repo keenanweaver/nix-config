@@ -36,6 +36,8 @@
             };
             # Reflex Arena
             "328070".environment.MANGOHUD_CONFIG = "read_cfg,fps_limit=0";
+            # Natural Selection 2
+            "4920" = { inherit compatTool; };
           };
         libraryFolders = [
           "/mnt/Games/SteamLibrary"

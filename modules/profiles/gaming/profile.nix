@@ -49,7 +49,7 @@
         boot = {
           kernel.sysctl."vm.max_map_count" = 2147483642;
           kernelParams = [
-            "gpu_sched.sched_policy=0" # https://gitlab.freedesktop.org/drm/amd/-/issues/2516#note_2119750
+            #"gpu_sched.sched_policy=0" # https://gitlab.freedesktop.org/drm/amd/-/issues/2516#note_2119750
             "tsc=reliable"
             "clocksource=tsc"
             "preempt=full" # https://reddit.com/r/linux_gaming/comments/1g0g7i0/god_of_war_ragnarok_crackling_audio/lr8j475/?context=3#lr8j475
