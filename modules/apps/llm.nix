@@ -27,7 +27,6 @@
     inputs = {
       flake-parts.follows = "flake-parts";
       systems.follows = "flake-utils/systems";
-      treefmt-nix.follows = "treefmt-nix";
     };
     url = "github:numtide/llm-agents.nix";
   };

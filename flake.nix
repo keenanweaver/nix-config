@@ -101,7 +101,6 @@
       inputs = {
         flake-parts.follows = "flake-parts";
         systems.follows = "flake-utils/systems";
-        treefmt-nix.follows = "treefmt-nix";
       };
     };
     lsfg-vk-nix = {
@@ -184,6 +183,14 @@
     nixpkgs-lib.follows = "nixpkgs";
     nixpkgs-patch-gsr-bump = {
       url = "https://github.com/NixOS/nixpkgs/pull/595338.diff";
+      flake = false;
+    };
+    nixpkgs-patch-irori = {
+      url = "https://github.com/NixOS/nixpkgs/pull/595775.diff";
+      flake = false;
+    };
+    nixpkgs-patch-quiver = {
+      url = "https://github.com/NixOS/nixpkgs/pull/596338.diff";
       flake = false;
     };
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";

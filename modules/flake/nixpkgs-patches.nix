@@ -15,5 +15,15 @@
     #  flake = false;
     #  url = "https://github.com/NixOS/nixpkgs/pull/593374.diff";
     #};
+    # https://github.com/NixOS/nixpkgs/pull/595775
+    nixpkgs-patch-irori = {
+      flake = false;
+      url = "https://github.com/NixOS/nixpkgs/pull/595775.diff";
+    };
+    # https://github.com/NixOS/nixpkgs/pull/596338
+    nixpkgs-patch-quiver = {
+      flake = false;
+      url = "https://github.com/NixOS/nixpkgs/pull/596338.diff";
+    };
   };
 }
