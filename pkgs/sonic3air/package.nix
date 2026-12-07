@@ -48,7 +48,13 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   dontBuild = true;
-  passthru.updateScript = nix-update-script { };
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^v(.*)-stable$"
+    ];
+  };
 
   meta = {
     description = "Fan-made remaster of Sonic 3 & Knuckles built on the Oxygen Engine";

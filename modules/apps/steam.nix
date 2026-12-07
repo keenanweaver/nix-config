@@ -10,13 +10,14 @@
       };
     nixos = {
       profile-gaming =
-        { pkgs, ... }:
+        { lib, pkgs, ... }:
         {
           imports = with self.modules.nixos; [
             steam-config
           ];
           programs.steam = {
             enable = true;
+            client.package = lib.mkDefault pkgs.steamWithMillennium;
             extraCompatPackages = with pkgs; [ luxtorpeda-bin ];
             localNetworkGameTransfers.openFirewall = true;
             protontricks.enable = true;

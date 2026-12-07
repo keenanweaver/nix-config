@@ -130,7 +130,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-mineral = {
-      url = "github:cynicsketch/nix-mineral";
+      url = "github:nix-community/nix-mineral";
       inputs = {
         flake-compat.follows = "flake-compat";
         flake-parts.follows = "flake-parts";

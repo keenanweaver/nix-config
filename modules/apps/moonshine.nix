@@ -115,9 +115,11 @@
               {
                 command = [
                   steamExe
+                  "-steamos3"
                   "steam://open/bigpicture"
                 ];
                 pre_command = [ steamShutdown ];
+                steam_integration = true;
                 title = "Steam";
               }
             ];

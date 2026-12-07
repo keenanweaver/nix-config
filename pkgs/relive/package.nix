@@ -49,12 +49,7 @@ stdenv.mkDerivation {
     zenity
   ];
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--flake"
-      "--version=branch"
-    ];
-  };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {
     description = "Re-implementation of Oddworld: Abe's Exoddus and Oddworld: Abe's Oddysee";

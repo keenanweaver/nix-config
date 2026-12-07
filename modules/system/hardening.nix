@@ -75,6 +75,6 @@
       flake-parts.follows = "flake-parts";
       nixpkgs.follows = "nixpkgs";
     };
-    url = "github:cynicsketch/nix-mineral";
+    url = "github:nix-community/nix-mineral";
   };
 }

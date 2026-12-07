@@ -1,8 +1,8 @@
 {
   lib,
   fetchFromGitHub,
+  nix-update-script,
   stdenvNoCC,
-  unstableGitUpdater,
 }:
 
 stdenvNoCC.mkDerivation {
@@ -31,7 +31,7 @@ stdenvNoCC.mkDerivation {
   '';
 
   dontBuild = true;
-  passthru.updateScript = unstableGitUpdater { };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {
     description = "Valve SteamOS boot splash theme for Plymouth";

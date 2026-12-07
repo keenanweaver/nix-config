@@ -5,9 +5,11 @@
   SDL2,
   cmake,
   copyDesktopItems,
+  curl,
   libX11,
   makeDesktopItem,
   nix-update-script,
+  python3,
   versionCheckHook,
 }:
 
@@ -21,17 +23,24 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "crusader-no-remorse-decomp";
-  version = "1.35.9";
+  version = "1.98.0";
 
   src = fetchFromGitHub {
     owner = "sebsebseb1982";
     repo = "crusader-no-remorse-decomp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-J39c6/OB93SSYy3NOacf3vqEkn+NUE/PLfOZ+kTDnXU=";
+    hash = "sha256-6kVwbHc0iO/djT+aan1dp0K5LV9pljwUlRjeYMO0xyk=";
   };
 
   __structuredAttrs = true;
   strictDeps = true;
+
+  postPatch = ''
+    substituteInPlace src/platform/http_get.cpp \
+      --replace-fail '"libcurl.so.4"' '"${lib.getLib curl}/lib/libcurl.so.4"'
+    substituteInPlace tests/core_tests.cpp \
+      --replace-fail 'C:\Games\No Regret' 'C:\\Games\\No Regret'
+  '';
 
   nativeBuildInputs = [
     cmake
@@ -50,12 +59,16 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = true;
+  nativeCheckInputs = [ python3 ];
 
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 crusader crusader-editor -t $out/bin
-    install -Dm444 $src/icon.png $out/share/pixmaps/crusader.png
+    install -Dm755 crusader-no-remorse crusader-no-remorse-editor -t $out/share/crusader-no-remorse
+    cp -r languages ceiling_lights $out/share/crusader-no-remorse
+    mkdir -p $out/bin
+    ln -s $out/share/crusader-no-remorse/crusader-no-remorse{,-editor} $out/bin
+    install -Dm444 $src/icon.png $out/share/pixmaps/crusader-no-remorse.png
 
     runHook postInstall
   '';
@@ -65,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   desktopItems = [
     (makeDesktopItem {
-      name = "crusader";
+      name = "crusader-no-remorse";
 
       categories = [
         "Game"
@@ -74,8 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
 
       comment = finalAttrs.meta.description;
       desktopName = "Crusader: No Remorse";
-      exec = "crusader";
-      icon = "crusader";
+      exec = "crusader-no-remorse";
+      icon = "crusader-no-remorse";
     })
   ];
 
@@ -88,6 +101,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ keenanweaver ];
     platforms = lib.platforms.linux;
-    mainProgram = "crusader";
+    mainProgram = "crusader-no-remorse";
   };
 })

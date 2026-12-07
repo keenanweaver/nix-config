@@ -82,12 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
-
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--flake"
-    ];
-  };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Roland SC-55 series emulation (jcmoyer fork with library backend and MIDI renderer)";
