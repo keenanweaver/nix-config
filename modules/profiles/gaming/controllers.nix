@@ -9,10 +9,11 @@
     };
     nixos.profile-gaming =
       { lib, pkgs, ... }:
+      let
+        gamesir = inputs.gamesir.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      in
       {
-        imports = [
-          inputs.gamesir.nixosModules.default
-        ];
+        environment.systemPackages = [ gamesir ];
         hardware = {
           uinput.enable = true;
           xone.enable = true;
@@ -22,6 +23,7 @@
           extraHwdb = builtins.readFile "${inputs.simracing-hwdb}/090-logitech.hwdb";
           packages = with pkgs; [
             game-devices-udev-rules
+            gamesir
             oversteer
             (writeTextFile {
               destination = "/etc/udev/rules.d/40-logitech-g920.rules";

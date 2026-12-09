@@ -14,6 +14,7 @@
             openspeedrun
             portprotonqt
             quiver-launcher
+            recomplauncher
             umu-launcher
             vermouth
             winetricks

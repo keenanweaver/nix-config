@@ -1433,42 +1433,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-patch-gsr-bump": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-zL68s03dwnEKXkWHpFeqQwIz3NGI10sbyky7Kc4SWXE=",
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/595338.diff"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/595338.diff"
-      }
-    },
-    "nixpkgs-patch-irori": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-UjD84+LDev4oTBiXaG8Eu+/ZhgKnadxocA7HchUFYEA=",
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/595775.diff"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/595775.diff"
-      }
-    },
-    "nixpkgs-patch-quiver": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-KQtWc5IE74mRP2v9LyZW2KgsApSkkzG+qHgJkF7YdT8=",
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/596338.diff"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/596338.diff"
-      }
-    },
     "nixpkgs-patcher": {
       "locked": {
         "lastModified": 1793529490,
@@ -1889,9 +1853,6 @@
         "nixpkgs-lib": [
           "nixpkgs"
         ],
-        "nixpkgs-patch-gsr-bump": "nixpkgs-patch-gsr-bump",
-        "nixpkgs-patch-irori": "nixpkgs-patch-irori",
-        "nixpkgs-patch-quiver": "nixpkgs-patch-quiver",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "noctalia": "noctalia",
         "nonfree": "nonfree",

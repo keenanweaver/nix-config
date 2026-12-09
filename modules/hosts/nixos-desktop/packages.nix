@@ -163,6 +163,7 @@ in
             q2repro
             qtscrcpy
             redumper
+            redumper-gui
             rigel-engine
             ringracers
             rssguard

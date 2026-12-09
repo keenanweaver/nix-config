@@ -5,6 +5,7 @@ in
 {
   flake.modules.homeManager.zen-browser =
     {
+      config,
       pkgs,
       ...
     }:
@@ -117,7 +118,6 @@ in
           };
         profiles.default =
           let
-            defaultSpace = "5a9a807c-9689-4e11-8cf6-162a22118ab7";
             nixSnowflake = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
           in
           {
@@ -401,15 +401,13 @@ in
               "zen.workspaces.show-workspace-indicator" = true;
             };
             spaceRouting = {
-              defaultExternalRoute = defaultSpace;
+              defaultExternalRoute = config.programs.zen-browser.profiles.default.spaces.Space.id;
               force = true;
             };
             spaces.Space = {
-              id = defaultSpace;
               liveFolders = {
                 "My issues" = {
                   github.authorMe = true;
-                  id = "069ddf06-972e-43b2-8683-1ee2505b07a3";
                   kind = "github:issues";
                   position = 301;
                 };
@@ -419,7 +417,6 @@ in
                     authorMe = true;
                     reviewRequested = true;
                   };
-                  id = "c66b4bfa-5f69-49e6-857e-b76ac5eb179b";
                   kind = "github:pull-requests";
                   position = 300;
                 };
@@ -427,31 +424,25 @@ in
               pins.NixOS = {
                 editedTitle = true;
                 folderIcon = "file://${nixSnowflake}";
-                id = "d85a9026-1458-4db6-b115-346746bcc692";
                 isFolderCollapsed = false;
                 pins = {
                   MyNixOS = {
-                    id = "b22bef9f-4359-4025-aa40-77cea0d2f3a8";
                     position = 204;
                     url = "https://mynixos.com/";
                   };
                   NixKeeper = {
-                    id = "ee98ccf4-80c8-4994-ba8a-d08fbbe59257";
                     position = 205;
                     url = "https://nixkeeper.com";
                   };
                   "NixOS Manual" = {
-                    id = "c4804f6b-4523-4a33-99e4-c1f545390ad8";
                     position = 202;
                     url = "https://nixos.org/manual/nixos/unstable/";
                   };
                   "NixOS Status" = {
-                    id = "a018d0d9-4186-43bd-800e-821304da849e";
                     position = 201;
                     url = "https://status.nixos.org/";
                   };
                   "Nixpkgs Reference Manual" = {
-                    id = "8db8f1ff-f387-4eba-ab6b-2f03b1fe2291";
                     position = 203;
                     url = "https://nixos.org/manual/nixpkgs/unstable/";
                   };
