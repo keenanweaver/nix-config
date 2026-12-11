@@ -25,11 +25,14 @@
         in
         lib.genAttrs [ config.host.lanInterface "tailscale0" ] (_: {
           allowedTCPPorts = [
+            (settings.ui.port or 47990)
             (settings.webserver.port_https or 47984)
             (settings.webserver.port or 47989)
             (settings.stream.port or 48010)
           ];
           allowedUDPPorts = [
+            5353
+            (settings.ui.port or 47990)
             (settings.stream.video.port or 47998)
             (settings.stream.control.port or 47999)
             (settings.stream.audio.port or 48000)
@@ -37,6 +40,7 @@
         });
       services.moonshine = {
         enable = true;
+        logFilter = "moonshine=info,moonshine::tls=error";
         settings =
           let
             heroicExe = lib.getExe pkgs.heroic;
@@ -147,7 +151,6 @@
           };
         user = config.my.user;
       };
-      users.users.${config.my.user}.extraGroups = [ "moonshine" ];
     };
   flake-file.inputs.moonshine = {
     inputs.nixpkgs.follows = "nixpkgs";

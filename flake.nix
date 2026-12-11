@@ -181,6 +181,22 @@
     };
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     nixpkgs-lib.follows = "nixpkgs";
+    nixpkgs-patch-aurelia = {
+      url = "https://github.com/NixOS/nixpkgs/pull/600854.diff";
+      flake = false;
+    };
+    nixpkgs-patch-gsr = {
+      url = "https://github.com/NixOS/nixpkgs/pull/600847.diff";
+      flake = false;
+    };
+    nixpkgs-patch-heroic-1 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/593389.diff";
+      flake = false;
+    };
+    nixpkgs-patch-irori = {
+      url = "https://github.com/NixOS/nixpkgs/pull/600858.diff";
+      flake = false;
+    };
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     nonfree = {

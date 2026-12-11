@@ -1433,6 +1433,54 @@
         "type": "github"
       }
     },
+    "nixpkgs-patch-aurelia": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-ljGt111KR+pDC8yZ7y9o+zJrloRVnzepcGycjR4e3KQ=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/600854.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/600854.diff"
+      }
+    },
+    "nixpkgs-patch-gsr": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-WDt3s+C4xbPjRaaVyt5HbasKdjO+B28Z0alUEQiAS3k=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/600847.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/600847.diff"
+      }
+    },
+    "nixpkgs-patch-heroic-1": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-wpEGfJjzf7abkOeEKjc43GjmUMSPmX/Kym0ErLiadgg=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/593389.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/593389.diff"
+      }
+    },
+    "nixpkgs-patch-irori": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-i2E8f6DUa8cM1fXRNHtcA4h2N3tnztoDLRpA5rIbJ5w=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/600858.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/600858.diff"
+      }
+    },
     "nixpkgs-patcher": {
       "locked": {
         "lastModified": 1793529490,
@@ -1853,6 +1901,10 @@
         "nixpkgs-lib": [
           "nixpkgs"
         ],
+        "nixpkgs-patch-aurelia": "nixpkgs-patch-aurelia",
+        "nixpkgs-patch-gsr": "nixpkgs-patch-gsr",
+        "nixpkgs-patch-heroic-1": "nixpkgs-patch-heroic-1",
+        "nixpkgs-patch-irori": "nixpkgs-patch-irori",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "noctalia": "noctalia",
         "nonfree": "nonfree",

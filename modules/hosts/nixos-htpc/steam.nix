@@ -51,7 +51,6 @@
             "Pegasus Frontend" = bare pkgs.pegasus-frontend;
             "Prince of Persia" = wrapped pkgs.sdlpop;
             "Ring Racers" = wrapped pkgs.ringracers;
-            SM64CoopDX = sysWrapped pkgs.sm64coopdx;
             SM64Ex = wrapped pkgs.sm64ex;
             "Ship of Harkinian" = sysWrapped pkgs.shipwright;
             Slippi = wrapped inputs.slippi-nix.packages.${pkgs.stdenv.hostPlatform.system}.default;

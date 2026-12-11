@@ -66,7 +66,7 @@ in
             bolt-launcher
             bstone
             caligula
-            chiaki-ng
+            #chiaki-ng
             choose # cut
             corsix-th
             csvlens

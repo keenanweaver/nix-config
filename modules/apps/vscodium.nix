@@ -43,7 +43,6 @@ in
               ])
               ++ (with pkgs.vscode-extensions; [
                 editorconfig.editorconfig
-                visualjj.visualjj
               ]);
             userSettings =
               let
