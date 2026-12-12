@@ -201,7 +201,10 @@ in
             prismlauncher.enable = true;
           };
         };
-      programs.k3b.enable = true;
+      programs = {
+        k3b.enable = true;
+        rpcs3.enable = true;
+      };
       system.extraDependencies =
         with roms;
         self.lib.pinRoms pkgs [

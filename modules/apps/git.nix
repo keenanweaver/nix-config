@@ -18,7 +18,21 @@ in
               side-by-side = true;
             };
           };
-          gh.enable = true;
+          gh = {
+            enable = true;
+            settings.aliases = {
+              npr = ''
+                !case "''${1-}" in
+                  "" | -*) pr=$(gh pr list -R NixOS/nixpkgs --author @me --head "$(git branch --show-current)" --json number -q '.[0].number') ;;
+                  *) pr=$1; shift ;;
+                esac
+                [ -n "$pr" ] || { echo "no open PR for this branch" >&2; exit 1; }
+                gh workflow run review.yml -R keenanweaver/nixpkgs-review-gha -f pr="$pr" -f x86_64-darwin=no "$@"
+              '';
+              npr-all = ''!gh npr "$@" -f aarch64-linux=true -f aarch64-darwin=yes_sandbox_relaxed'';
+              npr-linux = ''!gh npr "$@" -f aarch64-linux=true -f aarch64-darwin=no'';
+            };
+          };
           git = {
             enable = true;
             settings = {

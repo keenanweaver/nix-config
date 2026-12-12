@@ -55,10 +55,6 @@ in
               "host"
               "${nas.mountRoot}/Games/Rom/CHD/Sony Playstation 2"
             ];
-            "net.rpcs3.RPCS3".Context.filesystems = [
-              "!home"
-              "${config.home.homeDirectory}/Games/roms/rpcs3"
-            ];
             "org.DolphinEmu.dolphin-emu".Context.filesystems = [
               "${nas.mountRoot}/Games/Rom/CHD/Nintendo GameCube"
             ];
@@ -101,7 +97,6 @@ in
               appId = "net.pcsx2.PCSX2";
               origin = "flathub-beta";
             }
-            "net.rpcs3.RPCS3"
             "net.sourceforge.uqm_mods.UQM-MegaMod"
             "org.azahar_emu.Azahar"
             "org.diasurgical.DevilutionX"
