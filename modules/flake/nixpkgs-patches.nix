@@ -13,9 +13,5 @@
       flake = false;
       url = "https://github.com/NixOS/nixpkgs/pull/593389.diff";
     };
-    nixpkgs-patch-irori = {
-      flake = false;
-      url = "https://github.com/NixOS/nixpkgs/pull/600858.diff";
-    };
   };
 }

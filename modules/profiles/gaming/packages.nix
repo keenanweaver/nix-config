@@ -9,7 +9,6 @@
           [
             amethyst-mod-manager
             faugus-launcher
-            irori
             local.game-wrapper
             openspeedrun
             portprotonqt

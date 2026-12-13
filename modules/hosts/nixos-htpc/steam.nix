@@ -44,6 +44,9 @@
             "Heroic Games Launcher" = (bare pkgs.heroic) // {
               launchOptions = "GAME_WRAPPER=0 %command% --no-sandbox";
             };
+            Irori = (bare pkgs.irori) // {
+              launchOptions = "GAME_WRAPPER=0 %command% --big-picture";
+            };
             "Jazz² Resurrection" = wrapped pkgs.jazz2;
             "Moon Child FE" = wrapped pkgs.moon-child-fe;
             Moonlight = sysBare pkgs.moonlight-qt;

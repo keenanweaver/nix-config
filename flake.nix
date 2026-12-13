@@ -76,6 +76,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
+    irori = {
+      url = "github:irori-app/irori";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     just-one-more-repo.url = "github:ProverbialPennance/just-one-more-repo";
     kwin-effects-better-blur-dx = {
       url = "github:xarblu/kwin-effects-better-blur-dx";
@@ -191,10 +195,6 @@
     };
     nixpkgs-patch-heroic-1 = {
       url = "https://github.com/NixOS/nixpkgs/pull/593389.diff";
-      flake = false;
-    };
-    nixpkgs-patch-irori = {
-      url = "https://github.com/NixOS/nixpkgs/pull/600858.diff";
       flake = false;
     };
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";

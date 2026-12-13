@@ -52,6 +52,26 @@
               name = "heroic";
               stop = ''pkill -u "$uid" ${lib.escapeShellArgs match} || true'';
             };
+            iroriBoxart =
+              let
+                glyph = pkgs.fetchurl {
+                  hash = "sha256-QEKvPcNWvvw56jXFhISReMxrEHbPHZ+8I/sMBspar78=";
+                  url = "https://raw.githubusercontent.com/irori-app/irori/9b5dfbac60b6a7af721586997f5b2c7de0e27663/assets/brand/irori-glyph.svg";
+                };
+              in
+              pkgs.runCommand "irori-boxart.png" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
+                magick -background '#190f2b' ${glyph} -scale 800% \
+                  -gravity center -extent 600x801 $out
+              '';
+            iroriExe = lib.getExe pkgs.irori;
+            iroriShutdown = mkShutdown rec {
+              match = [
+                "-x"
+                "\\.irori-wrapped"
+              ];
+              name = "irori";
+              stop = ''pkill -u "$uid" ${lib.escapeShellArgs match} || true'';
+            };
             mkShutdown =
               {
                 match,
@@ -115,6 +135,15 @@
                 command = [ heroicExe ];
                 pre_command = [ heroicShutdown ];
                 title = "Heroic";
+              }
+              {
+                boxart = iroriBoxart;
+                command = [
+                  iroriExe
+                  "--big-picture"
+                ];
+                pre_command = [ iroriShutdown ];
+                title = "Irori";
               }
               {
                 command = [

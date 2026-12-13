@@ -691,6 +691,27 @@
         "type": "github"
       }
     },
+    "irori": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1797119775,
+        "narHash": "sha256-F/8LSp9yfv0r1GWPKrkqktLs58Ekvyuyesu7zLRz0LA=",
+        "owner": "irori-app",
+        "repo": "irori",
+        "rev": "9b5dfbac60b6a7af721586997f5b2c7de0e27663",
+        "type": "github"
+      },
+      "original": {
+        "owner": "irori-app",
+        "repo": "irori",
+        "type": "github"
+      }
+    },
     "ixx": {
       "inputs": {
         "flake-utils": [
@@ -1437,18 +1458,6 @@
         "url": "https://github.com/NixOS/nixpkgs/pull/593389.diff"
       }
     },
-    "nixpkgs-patch-irori": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-/H1yQ5YXPbVgXxPDux1Zyi7zea+eae57zem1YdhiKCU=",
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/600858.diff"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/600858.diff"
-      }
-    },
     "nixpkgs-patcher": {
       "locked": {
         "lastModified": 1793529490,
@@ -1843,6 +1852,7 @@
         "git-hooks-nix": "git-hooks-nix",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "irori": "irori",
         "just-one-more-repo": "just-one-more-repo",
         "kwin-effects-better-blur-dx": "kwin-effects-better-blur-dx",
         "kwin-effects-kinetic": "kwin-effects-kinetic",
@@ -1872,7 +1882,6 @@
         "nixpkgs-patch-aurelia": "nixpkgs-patch-aurelia",
         "nixpkgs-patch-gsr": "nixpkgs-patch-gsr",
         "nixpkgs-patch-heroic-1": "nixpkgs-patch-heroic-1",
-        "nixpkgs-patch-irori": "nixpkgs-patch-irori",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "noctalia": "noctalia",
         "nonfree": "nonfree",
@@ -1898,6 +1907,27 @@
         "wine-cachyos-nix": "wine-cachyos-nix",
         "yeetmouse-nix": "yeetmouse-nix",
         "zen-browser": "zen-browser"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "irori",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796920792,
+        "narHash": "sha256-wDDXfhfm9ncWX2BpKq/OIiEDOtO59VcBGVnmJNZJJMQ=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "33323a2a71411c41414a6cd8e761ec76e436a2cc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "search": {
