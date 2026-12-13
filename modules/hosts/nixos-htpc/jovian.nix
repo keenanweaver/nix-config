@@ -43,6 +43,17 @@
             type = "Application";
           })
           + "/share/applications/Return-to-Gaming-Mode.desktop";
+        "Desktop/Switch-to-Irori.desktop".source =
+          (pkgs.makeDesktopItem {
+            desktopName = "Switch to Irori";
+            exec = "steamosctl switch-to-desktop-mode irori-session.desktop";
+            icon = "irori";
+            name = "Switch-to-Irori";
+            startupNotify = false;
+            terminal = false;
+            type = "Application";
+          })
+          + "/share/applications/Switch-to-Irori.desktop";
       };
       jovian = {
         decky-loader = {

@@ -44,7 +44,10 @@
         primaryMonitor = "HDMI-1";
         subpixelLayout = "none";
       };
-      services.nixos-plymouth.enable = false;
+      services = {
+        displayManager.sessionPackages = [ pkgs.irori ];
+        nixos-plymouth.enable = false;
+      };
       system.stateVersion = "26.05";
     };
 }
