@@ -9,6 +9,7 @@
           [
             amethyst-mod-manager
             faugus-launcher
+            gogg
             local.game-wrapper
             openspeedrun
             portprotonqt

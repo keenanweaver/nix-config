@@ -119,13 +119,6 @@
       url = "github:hgaiser/moonshine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    niri-flake = {
-      url = "github:sodiboo/niri-flake";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        nixpkgs-stable.follows = "nixpkgs";
-      };
-    };
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nix-gaming-edge.url = "github:powerofthe69/nix-gaming-edge";
@@ -185,14 +178,6 @@
     };
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     nixpkgs-lib.follows = "nixpkgs";
-    nixpkgs-patch-aurelia = {
-      url = "https://github.com/NixOS/nixpkgs/pull/600854.diff";
-      flake = false;
-    };
-    nixpkgs-patch-gsr = {
-      url = "https://github.com/NixOS/nixpkgs/pull/600847.diff";
-      flake = false;
-    };
     nixpkgs-patch-heroic-1 = {
       url = "https://github.com/NixOS/nixpkgs/pull/593389.diff";
       flake = false;
@@ -278,6 +263,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     ucodenix.url = "github:e-tho/ucodenix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
     umu = {
       url = "github:Open-Wine-Components/umu-launcher?dir=packaging/nix";
       inputs.nixpkgs.follows = "nixpkgs";

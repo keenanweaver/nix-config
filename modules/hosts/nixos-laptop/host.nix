@@ -8,7 +8,7 @@
 
         profile-workstation
         profile-kde
-        profile-niri
+        profile-umbriel
 
         amd
         secure-boot

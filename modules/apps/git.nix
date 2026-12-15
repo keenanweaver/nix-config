@@ -30,6 +30,7 @@ in
                 gh workflow run review.yml -R keenanweaver/nixpkgs-review-gha -f pr="$pr" -f x86_64-darwin=no "$@"
               '';
               npr-all = ''!gh npr "$@" -f aarch64-linux=true -f aarch64-darwin=yes_sandbox_relaxed'';
+              npr-darwin = ''!gh npr "$@" -f x86_64-linux=false -f aarch64-linux=false -f aarch64-darwin=yes_sandbox_relaxed'';
               npr-linux = ''!gh npr "$@" -f aarch64-linux=true -f aarch64-darwin=no'';
             };
           };

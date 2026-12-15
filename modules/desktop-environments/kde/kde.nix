@@ -436,6 +436,7 @@ in
                 icoutils
                 inputs.nixos-mocha-kde-splash.packages.${stdenv.hostPlatform.system}.default
                 kdotool
+                kwi
                 qt6.qtwebengine
               ])
               ++ (with pkgs.kdePackages; [
