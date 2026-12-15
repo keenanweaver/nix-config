@@ -1425,7 +1425,7 @@
     "nixpkgs-patch-aurelia": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-3e2mrRxRLvSygMmIMeQT2n4taqqNe8eYPEd5LLXDxKc=",
+        "narHash": "sha256-ljGt111KR+pDC8yZ7y9o+zJrloRVnzepcGycjR4e3KQ=",
         "type": "file",
         "url": "https://github.com/NixOS/nixpkgs/pull/600854.diff"
       },
@@ -1437,7 +1437,7 @@
     "nixpkgs-patch-gsr": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-Cvk4Onp3s37vphjrFJW3uGuU/few/e98ePLCT41C9Tk=",
+        "narHash": "sha256-WDt3s+C4xbPjRaaVyt5HbasKdjO+B28Z0alUEQiAS3k=",
         "type": "file",
         "url": "https://github.com/NixOS/nixpkgs/pull/600847.diff"
       },
@@ -1637,11 +1637,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797339406,
-        "narHash": "sha256-ag5J75hEbqXln3EaUQuNsadqtwrQ8a4jGeAZPIrVcpQ=",
+        "lastModified": 1797340064,
+        "narHash": "sha256-xByMzy3rOFMwqWXC5ypQh8quOa402f2MTJUjU8maAjg=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "f2c440d23696593bf9c28c12fd98c6586819028b",
+        "rev": "471eba45132c9e1d93a1adea2b911ef4f2485201",
         "type": "github"
       },
       "original": {
