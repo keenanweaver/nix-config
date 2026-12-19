@@ -147,6 +147,10 @@
             restore.path = "/mnt/Games2/ludusavi";
             roots = [
               {
+                path = "${config.home.homeDirectory}/Games/Games2/irori/Prefixes/*";
+                store = "otherWine";
+              }
+              {
                 path = "/mnt/Games2/SteamLibrary";
                 store = "steam";
               }

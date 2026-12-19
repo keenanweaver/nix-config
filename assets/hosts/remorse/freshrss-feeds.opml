@@ -11,21 +11,74 @@
       <outline text="Thrilling Tales of Old Video Games" type="rss" xmlUrl="https://www.thrillingtalesofoldvideogames.com/?format=rss" htmlUrl="https://www.thrillingtalesofoldvideogames.com/"/>
     </outline>
     <outline text="NixOS">
+      <outline text="Amethyst-Mod-Manager" type="rss" xmlUrl="https://github.com/ChrisDKN/Amethyst-Mod-Manager/releases.atom" htmlUrl="https://github.com/ChrisDKN/Amethyst-Mod-Manager/releases"/>
+      <outline text="Aurelia" type="rss" xmlUrl="https://github.com/Drackrath/Aurelia/releases.atom" htmlUrl="https://github.com/Drackrath/Aurelia/releases"/>
+      <outline text="binmerge" type="rss" xmlUrl="https://github.com/putnam/binmerge/releases.atom" htmlUrl="https://github.com/putnam/binmerge/releases"/>
+      <outline text="blackchocobo" type="rss" xmlUrl="https://github.com/sithlord48/blackchocobo/releases.atom" htmlUrl="https://github.com/sithlord48/blackchocobo/releases"/>
       <outline text="bstone" type="rss" xmlUrl="https://github.com/bibendovsky/bstone/releases.atom" htmlUrl="https://github.com/bibendovsky/bstone/releases"/>
       <outline text="crispy-doom" type="rss" xmlUrl="https://github.com/fabiangreffrath/crispy-doom/releases.atom" htmlUrl="https://github.com/fabiangreffrath/crispy-doom/releases"/>
+      <outline text="deadlock-mod-manager" type="rss" xmlUrl="https://github.com/deadlock-mod-manager/deadlock-mod-manager/releases.atom" htmlUrl="https://github.com/deadlock-mod-manager/deadlock-mod-manager/releases" frss:filtersActionRead="intitle:nightly"/>
+      <outline text="deutex" type="rss" xmlUrl="https://github.com/Doom-Utils/deutex/releases.atom" htmlUrl="https://github.com/Doom-Utils/deutex/releases"/>
       <outline text="DoomRunner" type="rss" xmlUrl="https://github.com/Youda008/DoomRunner/releases.atom" htmlUrl="https://github.com/Youda008/DoomRunner/releases"/>
       <outline text="Doomseeker" type="rss" xmlUrl="https://github.com/DoomseekerTeam/Doomseeker/releases.atom" htmlUrl="https://github.com/DoomseekerTeam/Doomseeker/releases"/>
+      <outline text="EasyRPG Player" type="rss" xmlUrl="https://github.com/EasyRPG/Player/releases.atom" htmlUrl="https://github.com/EasyRPG/Player/releases"/>
+      <outline text="ECWolf" type="rss" xmlUrl="https://github.com/ECWolfEngine/ECWolf/releases.atom" htmlUrl="https://github.com/ECWolfEngine/ECWolf/releases"/>
+      <outline text="eureka-editor" type="rss" xmlUrl="https://github.com/ioan-chera/eureka-editor/releases.atom" htmlUrl="https://github.com/ioan-chera/eureka-editor/releases"/>
+      <outline text="exult" type="rss" xmlUrl="https://github.com/exult/exult/releases.atom" htmlUrl="https://github.com/exult/exult/releases" frss:filtersActionRead="intitle:snapshot"/>
+      <outline text="faugus-launcher" type="rss" xmlUrl="https://github.com/Faugus/faugus-launcher/releases.atom" htmlUrl="https://github.com/Faugus/faugus-launcher/releases"/>
+      <outline text="ff7tk" type="rss" xmlUrl="https://github.com/sithlord48/ff7tk/releases.atom" htmlUrl="https://github.com/sithlord48/ff7tk/releases"/>
+      <outline text="fooyin" type="rss" xmlUrl="https://github.com/fooyin/fooyin/releases.atom" htmlUrl="https://github.com/fooyin/fooyin/releases" frss:filtersActionRead="intitle:nightly"/>
+      <outline text="FreeDink" type="rss" xmlUrl="https://savannah.gnu.org/news/atom.php?group=freedink" htmlUrl="https://savannah.gnu.org/news/?group=freedink"/>
+      <outline text="fteqw" type="rss" xmlUrl="https://github.com/fte-team/fteqw/releases.atom" htmlUrl="https://github.com/fte-team/fteqw/releases"/>
       <outline text="game-devices-udev" type="rss" xmlUrl="https://codeberg.org/fabiscafe/game-devices-udev/releases.rss" htmlUrl="https://codeberg.org/fabiscafe/game-devices-udev/release" description="udev rules for game-devices"/>
       <outline text="GeneralUser-GS" type="rss" xmlUrl="https://github.com/mrbumpy409/GeneralUser-GS/commits.atom" htmlUrl="https://github.com/mrbumpy409/GeneralUser-GS/commits/main"/>
+      <outline text="gogg" type="rss" xmlUrl="https://github.com/habedi/gogg/releases.atom" htmlUrl="https://github.com/habedi/gogg/releases"/>
+      <outline text="gpu-screen-recorder" type="rss" xmlUrl="https://git.dec05eba.com/gpu-screen-recorder/atom/" htmlUrl="https://git.dec05eba.com/gpu-screen-recorder/"/>
+      <outline text="gpu-screen-recorder-gtk" type="rss" xmlUrl="https://git.dec05eba.com/gpu-screen-recorder-gtk/atom/" htmlUrl="https://git.dec05eba.com/gpu-screen-recorder-gtk/"/>
+      <outline text="gpu-screen-recorder-notification" type="rss" xmlUrl="https://git.dec05eba.com/gpu-screen-recorder-notification/atom/" htmlUrl="https://git.dec05eba.com/gpu-screen-recorder-notification/"/>
+      <outline text="gpu-screen-recorder-ui" type="rss" xmlUrl="https://git.dec05eba.com/gpu-screen-recorder-ui/atom/" htmlUrl="https://git.dec05eba.com/gpu-screen-recorder-ui/"/>
+      <outline text="HedgeModManager" type="rss" xmlUrl="https://github.com/hedge-dev/HedgeModManager/releases.atom" htmlUrl="https://github.com/hedge-dev/HedgeModManager/releases"/>
       <outline text="Helion" type="rss" xmlUrl="https://github.com/Helion-Engine/Helion/releases.atom" htmlUrl="https://github.com/Helion-Engine/Helion/releases"/>
       <outline text="HeroicGamesLauncher" type="rss" xmlUrl="https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases.atom" htmlUrl="https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases"/>
+      <outline text="hyne" type="rss" xmlUrl="https://github.com/myst6re/hyne/releases.atom" htmlUrl="https://github.com/myst6re/hyne/releases"/>
+      <outline text="innoextract" type="rss" xmlUrl="https://github.com/crazy-max/innoextract/releases.atom" htmlUrl="https://github.com/crazy-max/innoextract/releases"/>
+      <outline text="irori" type="rss" xmlUrl="https://github.com/irori-app/irori/releases.atom" htmlUrl="https://github.com/irori-app/irori/releases"/>
       <outline text="LGOGDownloader" type="rss" xmlUrl="https://github.com/Sude-/lgogdownloader/releases.atom" htmlUrl="https://github.com/Sude-/lgogdownloader/releases"/>
+      <outline text="libc7zip" type="rss" xmlUrl="https://github.com/itchio/libc7zip/releases.atom" htmlUrl="https://github.com/itchio/libc7zip/releases"/>
+      <outline text="liblcf" type="rss" xmlUrl="https://github.com/EasyRPG/liblcf/releases.atom" htmlUrl="https://github.com/EasyRPG/liblcf/releases"/>
+      <outline text="luxtorpeda" type="rss" xmlUrl="https://codeberg.org/luxtorpeda/luxtorpeda/releases.rss" htmlUrl="https://codeberg.org/luxtorpeda/luxtorpeda/releases"/>
+      <outline text="makoureactor" type="rss" xmlUrl="https://github.com/myst6re/makoureactor/releases.atom" htmlUrl="https://github.com/myst6re/makoureactor/releases"/>
+      <outline text="mister-companion" type="rss" xmlUrl="https://github.com/Anime0t4ku/mister-companion/releases.atom" htmlUrl="https://github.com/Anime0t4ku/mister-companion/releases"/>
+      <outline text="MPF" type="rss" xmlUrl="https://github.com/SabreTools/MPF/releases.atom" htmlUrl="https://github.com/SabreTools/MPF/releases" frss:filtersActionRead="intitle:rolling"/>
+      <outline text="narchive" type="rss" xmlUrl="https://github.com/nickworonekin/narchive/releases.atom" htmlUrl="https://github.com/nickworonekin/narchive/releases"/>
       <outline text="Nero-umu" type="rss" xmlUrl="https://github.com/SeongGino/Nero-umu/releases.atom" htmlUrl="https://github.com/SeongGino/Nero-umu/releases"/>
+      <outline text="Nugget-Doom" type="rss" xmlUrl="https://github.com/MrAlaux/Nugget-Doom/releases.atom" htmlUrl="https://github.com/MrAlaux/Nugget-Doom/releases"/>
+      <outline text="open-supaplex" type="rss" xmlUrl="https://github.com/sergiou87/open-supaplex/releases.atom" htmlUrl="https://github.com/sergiou87/open-supaplex/releases"/>
+      <outline text="OpenLoco" type="rss" xmlUrl="https://github.com/OpenLoco/OpenLoco/releases.atom" htmlUrl="https://github.com/OpenLoco/OpenLoco/releases"/>
       <outline text="openomf" type="rss" xmlUrl="https://github.com/omf2097/openomf/releases.atom" htmlUrl="https://github.com/omf2097/openomf/releases"/>
       <outline text="OpenRCT2" type="rss" xmlUrl="https://github.com/OpenRCT2/OpenRCT2/releases.atom" htmlUrl="https://github.com/OpenRCT2/OpenRCT2/releases"/>
+      <outline text="opentyrian" type="rss" xmlUrl="https://github.com/opentyrian/opentyrian/releases.atom" htmlUrl="https://github.com/opentyrian/opentyrian/releases"/>
+      <outline text="opentyrian2000" type="rss" xmlUrl="https://github.com/KScl/opentyrian2000/releases.atom" htmlUrl="https://github.com/KScl/opentyrian2000/releases"/>
+      <outline text="OpenXcom" type="rss" xmlUrl="https://github.com/OpenXcom/OpenXcom/commits.atom" htmlUrl="https://github.com/OpenXcom/OpenXcom/commits"/>
+      <outline text="OpenXcom Extended" type="rss" xmlUrl="https://github.com/MeridianOXC/OpenXcom/commits/oxce-plus/src/version.h.atom" htmlUrl="https://github.com/MeridianOXC/OpenXcom/commits/oxce-plus/src/version.h"/>
+      <outline text="Pelican Panel" type="rss" xmlUrl="https://github.com/pelican/panel/releases.atom" htmlUrl="https://github.com/pelican/panel/releases"/>
+      <outline text="Pelican Wings" type="rss" xmlUrl="https://github.com/pelican/wings/releases.atom" htmlUrl="https://github.com/pelican/wings/releases"/>
+      <outline text="PrimeHack" type="rss" xmlUrl="https://github.com/shiiion/dolphin/releases.atom" htmlUrl="https://github.com/shiiion/dolphin/releases"/>
+      <outline text="proton-salkim" type="rss" xmlUrl="https://github.com/nanomatters/proton-salkim/releases.atom" htmlUrl="https://github.com/nanomatters/proton-salkim/releases"/>
+      <outline text="puyotools" type="rss" xmlUrl="https://github.com/nickworonekin/puyotools/releases.atom" htmlUrl="https://github.com/nickworonekin/puyotools/releases"/>
+      <outline text="quiver-launcher" type="rss" xmlUrl="https://github.com/QuiverLauncher/quiver-launcher/releases.atom" htmlUrl="https://github.com/QuiverLauncher/quiver-launcher/releases"/>
+      <outline text="RecompLauncher" type="rss" xmlUrl="https://github.com/elripalda/RecompLauncher/releases.atom" htmlUrl="https://github.com/elripalda/RecompLauncher/releases"/>
+      <outline text="redumper" type="rss" xmlUrl="https://github.com/superg/redumper/releases.atom" htmlUrl="https://github.com/superg/redumper/releases"/>
+      <outline text="Redumper-GUI" type="rss" xmlUrl="https://github.com/Deterous/Redumper-GUI/releases.atom" htmlUrl="https://github.com/Deterous/Redumper-GUI/releases"/>
+      <outline text="ReflectionHLE" type="rss" xmlUrl="https://github.com/ReflectionHLE/ReflectionHLE/releases.atom" htmlUrl="https://github.com/ReflectionHLE/ReflectionHLE/releases"/>
       <outline text="RigelEngine" type="rss" xmlUrl="https://github.com/lethal-guitar/RigelEngine/releases.atom" htmlUrl="https://github.com/lethal-guitar/RigelEngine/releases"/>
+      <outline text="scummvm" type="rss" xmlUrl="https://github.com/scummvm/scummvm/releases.atom" htmlUrl="https://github.com/scummvm/scummvm/releases"/>
+      <outline text="SS14.Launcher" type="rss" xmlUrl="https://github.com/space-wizards/SS14.Launcher/releases.atom" htmlUrl="https://github.com/space-wizards/SS14.Launcher/releases"/>
       <outline text="tochd" type="rss" xmlUrl="https://github.com/thingsiplay/tochd/releases.atom" htmlUrl="https://github.com/thingsiplay/tochd/releases"/>
       <outline text="UZDoom" type="rss" xmlUrl="https://github.com/UZDoom/UZDoom/releases.atom" htmlUrl="https://github.com/UZDoom/UZDoom/releases"/>
+      <outline text="WadGadget" type="rss" xmlUrl="https://github.com/fragglet/WadGadget/releases.atom" htmlUrl="https://github.com/fragglet/WadGadget/releases"/>
+      <outline text="wadptr" type="rss" xmlUrl="https://github.com/fragglet/wadptr/releases.atom" htmlUrl="https://github.com/fragglet/wadptr/releases"/>
+      <outline text="WolfstoneExtract" type="rss" xmlUrl="https://github.com/ECWolfEngine/WolfstoneExtract/releases.atom" htmlUrl="https://github.com/ECWolfEngine/WolfstoneExtract/releases"/>
       <outline text="woof" type="rss" xmlUrl="https://github.com/fabiangreffrath/woof/releases.atom" htmlUrl="https://github.com/fabiangreffrath/woof/releases"/>
     </outline>
   </body>

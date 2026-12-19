@@ -52,6 +52,10 @@ in
               store = "otherWine";
             }
             {
+              path = "${config.home.homeDirectory}/Games/irori/Prefixes/*";
+              store = "otherWine";
+            }
+            {
               path = "${config.home.homeDirectory}/Games/nero/*";
               store = "otherWine";
             }
