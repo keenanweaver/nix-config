@@ -88,7 +88,10 @@
       xdg.mime.defaultApplications."x-scheme-handler/momw" = "umo.desktop";
     };
   flake-file.inputs.openmw-nix = {
-    inputs.nixpkgs.follows = "nixpkgs";
+    inputs = {
+      flake-parts.follows = "flake-parts";
+      nixpkgs.follows = "nixpkgs";
+    };
     url = "git+https://codeberg.org/Keenan/openmw-nix.git";
   };
 }

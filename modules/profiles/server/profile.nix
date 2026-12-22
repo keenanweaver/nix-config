@@ -61,6 +61,7 @@ in
       inputs = {
         home-manager.follows = "home-manager";
         nixpkgs.follows = "nixpkgs";
+        sops-nix.follows = "sops-nix";
       };
       url = "github:Tarow/nix-podman-stacks";
     };

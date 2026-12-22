@@ -75,6 +75,12 @@
           pass_filenames = false;
         };
         forbid-new-submodules.enable = true;
+        nib = {
+          enable = true;
+          entry = "${lib.getExe inputs.nib.packages.${system}.default} check";
+          files = "\\.nix$";
+          name = "nib";
+        };
         nixf-diagnose.enable = true;
         nixpkgs-patches = {
           enable = true;

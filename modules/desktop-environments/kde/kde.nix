@@ -536,7 +536,10 @@ in
   };
   flake-file.inputs = {
     kwin-effects-better-blur-dx = {
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        utils.follows = "flake-utils";
+      };
       url = "github:xarblu/kwin-effects-better-blur-dx";
     };
     kwin-effects-kinetic = {

@@ -21,8 +21,8 @@ in
     {
       config.nixpkgs = {
         config = {
+          inherit (config.my) permittedInsecurePackages;
           allowUnfree = true;
-          permittedInsecurePackages = config.my.permittedInsecurePackages;
         };
         overlays = [ channelsOverlay ];
       };

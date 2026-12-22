@@ -16,6 +16,7 @@ in
       {
         home.packages = with pkgs; [
           lazyssh
+          purple-ssh
           sshs
         ];
         programs.ssh = {

@@ -39,6 +39,7 @@
           ];
         });
       services.moonshine = {
+        inherit (config.my) user;
         enable = true;
         logFilter = "moonshine=info,moonshine::tls=error";
         settings =
@@ -178,7 +179,6 @@
             ];
             compositor.gpu = config.host.pciDev;
           };
-        user = config.my.user;
       };
     };
   flake-file.inputs.moonshine = {

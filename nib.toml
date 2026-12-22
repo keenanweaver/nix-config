@@ -1,0 +1,3 @@
+[lint]
+# dendritic modules shadow the flake-parts `config` by design
+ignore = ["shadowed-binding"]

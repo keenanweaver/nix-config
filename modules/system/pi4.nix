@@ -51,5 +51,8 @@
       system.boot.loader.kernelFile = "Image";
       zramSwap.enable = true;
     };
-  flake-file.inputs.nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+  flake-file.inputs.nixos-raspberrypi = {
+    inputs.flake-compat.follows = "flake-compat";
+    url = "github:nvmd/nixos-raspberrypi/main";
+  };
 }

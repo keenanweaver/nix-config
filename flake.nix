@@ -14,6 +14,7 @@
       url = "github:Daaboulex/cachyos-settings-nix";
       inputs = {
         flake-parts.follows = "flake-parts";
+        git-hooks.follows = "git-hooks-nix";
         nixpkgs.follows = "nixpkgs";
       };
     };
@@ -83,7 +84,10 @@
     just-one-more-repo.url = "github:ProverbialPennance/just-one-more-repo";
     kwin-effects-better-blur-dx = {
       url = "github:xarblu/kwin-effects-better-blur-dx";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        utils.follows = "flake-utils";
+      };
     };
     kwin-effects-kinetic = {
       url = "github:gurrgur/kwin-effects-kinetic";
@@ -119,7 +123,14 @@
       url = "github:hgaiser/moonshine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    nib = {
+      url = "github:manic-systems/nib";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-cachyos-kernel = {
+      url = "github:xddxdd/nix-cachyos-kernel/release";
+      inputs.flake-parts.follows = "flake-parts";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nix-gaming-edge.url = "github:powerofthe69/nix-gaming-edge";
     nix-index-database = {
@@ -139,6 +150,7 @@
       inputs = {
         home-manager.follows = "home-manager";
         nixpkgs.follows = "nixpkgs";
+        sops-nix.follows = "sops-nix";
       };
     };
     nix-reshade = {
@@ -171,7 +183,10 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+    nixos-raspberrypi = {
+      url = "github:nvmd/nixos-raspberrypi/main";
+      inputs.flake-compat.follows = "flake-compat";
+    };
     nixos-steam = {
       url = "github:parzivale/nixos-steam";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -179,7 +194,7 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     nixpkgs-lib.follows = "nixpkgs";
     nixpkgs-patch-heroic-1 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/593389.diff";
+      url = "https://github.com/NixOS/nixpkgs/compare/d9475f3f6bcacd364472d34db4fe08a0b72f8573...6dfff1719fa3c791768826b2193694fd8136895c.diff";
       flake = false;
     };
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
@@ -205,7 +220,10 @@
     };
     openmw-nix = {
       url = "git+https://codeberg.org/Keenan/openmw-nix.git";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs";
+      };
     };
     pedantix = {
       url = "github:Swarsel/pedantix";

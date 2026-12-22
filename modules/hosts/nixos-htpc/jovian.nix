@@ -57,17 +57,17 @@
       };
       jovian = {
         decky-loader = {
+          inherit (config.my) user;
           enable = true;
           stateDir = "/home/decky-loader"; # Fix Audio Loader
-          user = config.my.user;
         };
         hardware.has.amd.gpu = true;
         steam = {
+          inherit (config.my) user;
           enable = true;
           autoStart = true;
           desktopSession = "plasma";
           updater.splash = "jovian";
-          user = config.my.user;
         };
         steamos = {
           enableDefaultCmdlineConfig = false;

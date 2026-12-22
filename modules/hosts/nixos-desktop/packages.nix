@@ -54,7 +54,6 @@ in
             abuse
             acc
             adguardian
-            adwsteamgtk
             angle-grinder
             arma3-unix-launcher
             arx-libertatis
@@ -132,7 +131,7 @@ in
             mednafen
             mednaffe
             mesen
-            metadata-cleaner
+            #metadata-cleaner
             mkvtoolnix-cli
             mousai
             neo
