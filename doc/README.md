@@ -4,6 +4,8 @@
   - [1. Common steps](#1-common-steps)
   - [2a. x86_64 -- nixos-anywhere](#2a-x86_64----nixos-anywhere)
   - [2b. Raspberry Pi -- sdImage](#2b-raspberry-pi----sdimage)
+- [Inputs and updates](#inputs-and-updates)
+  - [nixpkgs patches](#nixpkgs-patches)
 - [Hosts](#hosts)
 - [Games](#games)
 - [TODO](#todo)
@@ -126,6 +128,36 @@ they're provisioned by building a complete, bootable SD card image.
    just clean-keys
    ```
 
+# Inputs and updates
+
+Inputs are declared next to the modules that use them via
+`flake-file.inputs`. [flake-file][def6] renders them into `.tack/pins.toml`,
+and [tack][def7] locks them in `.tack/pins.lock.json`. `flake.nix` is a
+hand-written stub that loads the pins; `pins.toml` is generated, so change
+inputs in the modules rather than with `tack add`.
+
+| Task | Command |
+| ---------------------------------------------- | ------------------------------------- |
+| Regenerate `pins.toml` and update every input | `nix run .#write-lock` (`just update`) |
+| Regenerate and update only some inputs | `nix run .#write-lock -- <name>…` |
+| See which inputs have upstream changes | `tack look` |
+| Rebuild a patched tree missing from the store | `tack materialize` |
+
+## nixpkgs patches
+
+Open nixpkgs pull requests are applied by listing them in
+[`modules/flake/nixpkgs-patches.nix`](../modules/flake/nixpkgs-patches.nix):
+
+```nix
+flake-file.inputs.nixpkgs.patches = [
+  "https://github.com/NixOS/nixpkgs/pull/595338"
+];
+```
+
+Then run `nix run .#write-lock -- nixpkgs`. tack vendors each patch into
+`.tack/patches/nixpkgs/` and builds the patched tree. When a pull request is
+merged or closed, tack reports it on update; remove it from the list.
+
 # Hosts
 
 See [HOSTS.md][def] for host specific information.
@@ -143,3 +175,5 @@ See [TODO.md][def3] for TODO items.
 [def3]: ./TODO.md
 [def4]: https://github.com/nvmd/nixos-raspberrypi
 [def5]: https://github.com/nix-community/nixos-anywhere
+[def6]: https://github.com/denful/flake-file
+[def7]: https://github.com/manic-systems/tack

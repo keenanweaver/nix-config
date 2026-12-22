@@ -92,7 +92,7 @@ in
                 "nix.serverPath" = lib.getExe pkgs.nixd;
                 "nix.serverSettings".nixd = {
                   formatting.command = [ (lib.getExe pkgs.nixfmt) ];
-                  nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
+                  nixpkgs.expr = "import (import \"${config.programs.nh.flake}/.tack\" { }).nixpkgs { }";
                   options = {
                     home-manager.expr = "${flake}.nixosConfigurations.${osConfig.networking.hostName}.options.home-manager.users.type.getSubOptions []";
                     nixos.expr = "${flake}.nixosConfigurations.${osConfig.networking.hostName}.options";

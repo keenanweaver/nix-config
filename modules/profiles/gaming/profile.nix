@@ -123,8 +123,9 @@
     just-one-more-repo.url = "github:ProverbialPennance/just-one-more-repo";
     nix-gaming-edge.url = "github:powerofthe69/nix-gaming-edge";
     umu = {
+      dir = "packaging/nix";
       inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:Open-Wine-Components/umu-launcher?dir=packaging/nix";
+      url = "github:Open-Wine-Components/umu-launcher";
     };
     wayland-pipewire-idle-inhibit = {
       inputs = {

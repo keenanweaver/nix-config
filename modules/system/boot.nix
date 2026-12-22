@@ -41,14 +41,7 @@
       services.nixos-plymouth.enable = lib.mkDefault true;
     };
   flake-file.inputs.nixos-plymouth = {
-    inputs = {
-      nixos-branding.inputs = {
-        flake-compat.follows = "flake-compat";
-        pre-commit-hooks.follows = "git-hooks-nix";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-      nixpkgs.follows = "nixpkgs";
-    };
+    inputs.nixpkgs.follows = "nixpkgs";
     url = "github:iltgg/nixos_plymouth";
   };
 }

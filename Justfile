@@ -19,8 +19,7 @@ fix:
 
 # ══ 3) pre-rebuild maintenance ══════════════════════════════
 pre:
-    nix run .#write-flake
-    git add flake.nix flake.lock
+    git add flake.nix flake.lock .tack
     # new files are invisible to the flake until git tracks them
     git add -N modules pkgs assets
 
@@ -53,8 +52,8 @@ switch: pre
 
 # ══ 7) update inputs, then boot / switch ════════════════════
 update: pre
-    nix flake update
-    git add flake.lock
+    nix run .#write-lock
+    git add .tack
     nix flake check --log-format internal-json -v |& nom --json
 
 # dependencies run once per invocation, so `pre` is not repeated

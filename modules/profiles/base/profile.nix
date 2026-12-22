@@ -52,7 +52,7 @@
             in
             ''
               NixOS release: ${config.system.nixos.release}
-              Nixpkgs revision: ${inputs.nixpkgs.rev} (${nixpkgsDate})
+              Nixpkgs revision: ${inputs.nixpkgs.rev or inputs.nixpkgs.dirtyRev} (${nixpkgsDate})
             '';
           localBinInPath = true;
           shells = with pkgs; [
