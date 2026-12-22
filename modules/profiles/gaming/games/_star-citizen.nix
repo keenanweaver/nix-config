@@ -23,10 +23,7 @@
       };
     };
   flake-file.inputs.nix-citizen = {
-    inputs = {
-      flake-compat.follows = "flake-compat";
-      nixpkgs.follows = "nixpkgs";
-    };
+    inputs.nixpkgs.follows = "nixpkgs";
     url = "github:LovingMelody/nix-citizen";
   };
 }

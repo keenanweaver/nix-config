@@ -21,4 +21,10 @@ styl = "styl"
 zink = "zink"
 
 [files]
-extend-exclude = ["*.pub", "*facter.json", "assets/secrets/", "flake.lock"]
+extend-exclude = [
+  "*.pub",
+  "*facter.json",
+  "assets/secrets/",
+  "flake.lock",
+  ".tack/",
+]

@@ -5,7 +5,8 @@
 Flake-based NixOS configuration for my machines, built on the
 **dendritic pattern** ([flake-parts](https://flake.parts) +
 [import-tree](https://github.com/denful/import-tree) +
-[flake-file](https://github.com/denful/flake-file)).
+[flake-file](https://github.com/denful/flake-file)). Inputs are pinned with
+[tack](https://github.com/manic-systems/tack) instead of `flake.lock`.
 
 My previous, non-dendritic config is located in the `main` branch of this repo.
 
@@ -18,6 +19,8 @@ My previous, non-dendritic config is located in the `main` branch of this repo.
 ## Features
 
 - **Dendritic modules**
+- **Patched nixpkgs** with open pull requests applied by
+  [tack](https://github.com/manic-systems/tack).
 - **Impermanence** with `tmpfs` root, persistent state on `btrfs` subvolumes,
   declared via the [preservation](https://github.com/nix-community/preservation)
   module and [disko](https://github.com/nix-community/disko). LUKS encrypted.
@@ -42,8 +45,9 @@ My previous, non-dendritic config is located in the `main` branch of this repo.
 
 ```
 .
+├── .tack/                    # pins.toml (generated), lock, resolver, vendored nixpkgs patches
 ├── modules/
-│   ├── flake/                # flake-file, inputs, host builder, nixpkgs/overlays,
+│   ├── flake/                # flake-file, inputs, host builder, nixpkgs/overlays/patches,
 │   │                         # pkgs-by-name, git-hooks + treefmt, devshell, lib, site data, host facts
 │   ├── profiles/             # composite aspects: base, desktop, gaming, ...
 │   ├── hosts/<host>/         # per-host overrides & imports, facts

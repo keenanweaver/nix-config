@@ -85,7 +85,7 @@
                 if flake then
                   local host = ('(builtins.getFlake "%s").nixosConfigurations."%s"'):format(flake, vim.uv.os_gethostname())
                   nixd = {
-                    nixpkgs = { expr = ('import (builtins.getFlake "%s").inputs.nixpkgs { }'):format(flake) },
+                    nixpkgs = { expr = ('import (import "%s/.tack" { }).nixpkgs { }'):format(flake) },
                     options = {
                       nixos = { expr = host .. ".options" },
                       home_manager = { expr = host .. ".options.home-manager.users.type.getSubOptions [ ]" },

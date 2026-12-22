@@ -23,13 +23,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "crusader-no-remorse-decomp";
-  version = "1.120.5";
+  version = "1.129.1";
 
   src = fetchFromGitHub {
     owner = "sebsebseb1982";
     repo = "crusader-no-remorse-decomp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Fumcas/yOyZJ0EIduKzNonVOgRXK9oZtNA81acsYZcU=";
+    hash = "sha256-tOttrxtje7IQ5SJUBm98ClOY8FtBeHGWqZWIrGFyp+g=";
   };
 
   __structuredAttrs = true;

@@ -6,41 +6,44 @@ pins := env_var('HOME') + "/.local/state/nix-config/pins"
 default:
     @just --list
 
+# patched pins are built per machine; this checkout is shared over NFS
+_materialize:
+    @nix-build .tack -A _patched -o .tack/patched-{{ host }} >/dev/null
+
 # ══ 1) check / lint ═════════════════════════════════════════
-check:
+check: _materialize
     nix flake check --log-format internal-json -v |& nom --json
 
-eval:
+eval: _materialize
     nix build --dry-run .#nixosConfigurations.{{ host }}.config.system.build.toplevel
 
 # ══ 2) fix (autofix + format) ═══════════════════════════════
-fix:
+fix: _materialize
     nix fmt
 
 # ══ 3) pre-rebuild maintenance ══════════════════════════════
-pre:
-    nix run .#write-flake
-    git add flake.nix flake.lock
+pre: _materialize
+    git add flake.nix flake.lock .tack
     # new files are invisible to the flake until git tracks them
     git add -N modules pkgs assets
 
-hooks:
+hooks: _materialize
     nix develop -c pre-commit run --all-files
 
 # ══ 4) iteration / dev feedback ══════════════════════════════
 # quick build, just to see whether it compiles (leaves ./result)
-build:
+build: _materialize
     nh os build . -H {{ host }}
 
 # try the configuration without committing to it as the boot entry
-test:
+test: _materialize
     nh os test . -H {{ host }}
 
-diff:
+diff: _materialize
     nh os build . -H {{ host }} -o result
     nvd diff /run/current-system result
 
-repl:
+repl: _materialize
     nix repl .#nixosConfigurations.{{ host }}
 
 # ══ 5) build for next boot ══════════════════════════════════
@@ -53,8 +56,8 @@ switch: pre
 
 # ══ 7) update inputs, then boot / switch ════════════════════
 update: pre
-    nix flake update
-    git add flake.lock
+    nix run .#write-lock
+    git add .tack
     nix flake check --log-format internal-json -v |& nom --json
 
 # dependencies run once per invocation, so `pre` is not repeated
@@ -68,7 +71,7 @@ clean:
 
 # ══ Local packages ═══════════════════════════════════════════
 # Update every local package in ./pkgs to its latest upstream version
-update-pkgs:
+update-pkgs: _materialize
     for dir in pkgs/*/; do \
         name="$(basename "$dir")"; \
         [ -f "${dir}package.nix" ] || continue; \
@@ -79,7 +82,7 @@ update-pkgs:
     git add pkgs
 
 # Update a single local package in ./pkgs
-update-pkg name version="stable":
+update-pkg name version="stable": _materialize
     if grep -q "updateScript" "pkgs/{{ name }}/package.nix"; then \
         nix-update --flake --use-update-script {{ name }}; \
     else \
@@ -138,7 +141,7 @@ age-key host:
 # Deploy a host using nixos-anywhere.
 # The disk-encryption-keys loop is a no-op on hosts without LUKS (glob finds nothing).
 [script('bash')]
-deploy host target:
+deploy host target: _materialize
     args=(--generate-hardware-config nixos-facter assets/hosts/{{ host }}/facter.json --flake .#{{ host }} --extra-files /tmp/extra-files/{{ host }})
     for key in /tmp/extra-files/{{ host }}/persist/secrets/*.key; do
         [ -f "$key" ] && args+=(--disk-encryption-keys "${key#/tmp/extra-files/{{ host }}}" "$key")
@@ -146,12 +149,12 @@ deploy host target:
     args+=({{ target }})
     nix run github:nix-community/nixos-anywhere -- "${args[@]}"
 
-sd-image host:
+sd-image host: _materialize
     nix build .#nixosConfigurations.{{ host }}.config.system.build.sdImage --print-out-paths
 
 # Flash a Pi image to `device` and copy the gen-host-key SSH key onto it (keeps the key out of the Nix store)
 [script('bash')]
-sd-flash host device:
+sd-flash host device: _materialize
     set -euo pipefail
     keydir=/tmp/extra-files/{{ host }}/persist/etc/ssh
     [ -f "$keydir/ssh_host_ed25519_key" ] || { echo "missing $keydir; run: just gen-host-key {{ host }}" >&2; exit 1; }
@@ -175,7 +178,7 @@ clean-keys:
     rm -rf /tmp/extra-files
 
 # Update a deployed (remote) host — distinct from local `update-switch`
-deploy-update host target:
+deploy-update host target: _materialize
     mkdir -p {{ pins }}
     NIX_SSHOPTS="-p $(nix eval --raw .#nixosConfigurations.{{ host }}.config.services.openssh.ports --apply 'ports: toString (builtins.head ports)')" \
       nh os boot . -H {{ host }} --target-host {{ target }} -o {{ pins }}/{{ host }}

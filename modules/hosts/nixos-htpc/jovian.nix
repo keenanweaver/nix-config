@@ -47,7 +47,7 @@
           (pkgs.makeDesktopItem {
             desktopName = "Switch to Irori";
             exec = "steamosctl switch-to-desktop-mode irori-session.desktop";
-            icon = "irori";
+            icon = "app.irori.irori";
             name = "Switch-to-Irori";
             startupNotify = false;
             terminal = false;
