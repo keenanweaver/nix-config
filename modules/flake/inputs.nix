@@ -10,10 +10,6 @@
     ];
   };
   flake-file.inputs = {
-    flake-compat = {
-      flake = false;
-      url = "github:edolstra/flake-compat";
-    };
     flake-utils.url = "github:numtide/flake-utils";
     nur = {
       inputs = {

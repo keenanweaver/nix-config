@@ -5,9 +5,11 @@
 recomposable = true
 
 [all_follow]
-flake-compat = "flake-compat"
 git-hooks-nix = ["git-hooks", "pre-commit-hooks"]
 treefmt-nix = "treefmt-nix"
+
+[omit_inputs]
+names = ["flake-compat"]
 
 [inputs.aaru-nix-flake]
 url = "github:Whovian9369/aaru-nix-flake"
@@ -45,10 +47,6 @@ follows = { flake-parts = "flake-parts", git-hooks = "git-hooks-nix", home-manag
 url = "github:nix-community/disko"
 follows = { nixpkgs = "nixpkgs" }
 
-[inputs.flake-compat]
-url = "github:edolstra/flake-compat"
-type = "fetch"
-
 [inputs.flake-file]
 url = "github:denful/flake-file"
 
@@ -65,7 +63,7 @@ follows = { nixpkgs = "nixpkgs" }
 
 [inputs.git-hooks-nix]
 url = "github:cachix/git-hooks.nix"
-follows = { flake-compat = "flake-compat", nixpkgs = "nixpkgs" }
+follows = { nixpkgs = "nixpkgs" }
 
 [inputs.home-manager]
 url = "github:nix-community/home-manager"
@@ -129,7 +127,7 @@ follows = { nixpkgs = "nixpkgs" }
 
 [inputs.nix-mineral]
 url = "github:nix-community/nix-mineral"
-follows = { flake-compat = "flake-compat", flake-parts = "flake-parts", nixpkgs = "nixpkgs" }
+follows = { flake-parts = "flake-parts", nixpkgs = "nixpkgs" }
 
 [inputs.nix-podman-stacks]
 url = "github:Tarow/nix-podman-stacks"
@@ -157,7 +155,6 @@ follows = { nixpkgs = "nixpkgs" }
 
 [inputs.nixos-raspberrypi]
 url = "github:nvmd/nixos-raspberrypi/main"
-follows = { flake-compat = "flake-compat" }
 
 [inputs.nixos-steam]
 url = "github:parzivale/nixos-steam"

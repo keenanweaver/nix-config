@@ -20,7 +20,7 @@ My previous, non-dendritic config is located in the `main` branch of this repo.
 
 - **Dendritic modules**
 - **Patched nixpkgs** with open pull requests applied by
-  [tack](https://github.com/manic-systems/tack), which flags them once merged.
+  [tack](https://github.com/manic-systems/tack).
 - **Impermanence** with `tmpfs` root, persistent state on `btrfs` subvolumes,
   declared via the [preservation](https://github.com/nix-community/preservation)
   module and [disko](https://github.com/nix-community/disko). LUKS encrypted.

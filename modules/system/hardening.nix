@@ -71,7 +71,6 @@
     };
   flake-file.inputs.nix-mineral = {
     inputs = {
-      flake-compat.follows = "flake-compat";
       flake-parts.follows = "flake-parts";
       nixpkgs.follows = "nixpkgs";
     };

@@ -151,10 +151,7 @@
     };
   flake-file.inputs = {
     git-hooks-nix = {
-      inputs = {
-        flake-compat.follows = "flake-compat";
-        nixpkgs.follows = "nixpkgs";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
       url = "github:cachix/git-hooks.nix";
     };
     pedantix = {
