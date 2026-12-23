@@ -16,7 +16,7 @@ in
                 nib = {
                   cmd = { "${pkgs.lib.getExe (nibFor pkgs)}", "lsp" },
                   filetypes = { "nix" },
-                  root_markers = { "nib.toml", "flake.nix", ".git" },
+                  root_markers = { ".nib.toml", "flake.nix", ".git" },
                 },
               },
             },

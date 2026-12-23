@@ -16,7 +16,7 @@
         environment.systemPackages = [ gamesir ];
         hardware = {
           uinput.enable = true;
-          xone.enable = true;
+          #xone.enable = true;
           xpadneo.enable = true;
         };
         services.udev = {

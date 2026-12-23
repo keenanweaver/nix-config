@@ -1,3 +1,41 @@
+diff --git a/pkgs/by-name/au/aurelia/package.nix b/pkgs/by-name/au/aurelia/package.nix
+--- a/pkgs/by-name/au/aurelia/package.nix
++++ b/pkgs/by-name/au/aurelia/package.nix
+@@ -11,11 +11,12 @@
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+   xz,
++  zstd,
+ }:
+ 
+ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "aurelia";
+-  version = "0.6.0";
++  version = "0.7.1";
+ 
+   __structuredAttrs = true;
+ 
+@@ -23,7 +24,7 @@
+     owner = "Drackrath";
+     repo = "Aurelia";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZPgu8AWo11PXaxb734FWBAL9q3l6VOgHs8dDEFsHSAw=";
++    hash = "sha256-GJCpr9r+SrD5hQLT8yOxMLg2v8ECw7zzErvtY7USbeA=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -32,9 +33,10 @@
+     aws-lc
+     dbus
+     xz
++    zstd
+   ];
+ 
+-  cargoHash = "sha256-OtrGVE/RHzVBF0/wpMEfv43gSD4EMLdznzcyDNADr40=";
++  cargoHash = "sha256-uB1Ht2D0YVc0+gcKT/npxUioup1R/yeUrZg4/MnI54w=";
+ 
+   nativeCheckInputs = [
+     cacert
 diff --git a/pkgs/by-name/co/comet-gog/package.nix b/pkgs/by-name/co/comet-gog/package.nix
 --- a/pkgs/by-name/co/comet-gog/package.nix
 +++ b/pkgs/by-name/co/comet-gog/package.nix
@@ -63,6 +101,113 @@ diff --git a/pkgs/by-name/co/comet-gog/package.nix b/pkgs/by-name/co/comet-gog/p
    passthru.dummy-service = stdenv.mkDerivation {
      pname = "galaxy-dummy-service";
      inherit (finalAttrs) version src;
+diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
+--- a/pkgs/by-name/gp/gpu-screen-recorder/package.nix
++++ b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
+@@ -32,7 +32,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpu-screen-recorder";
+-  version = "6.2.3";
++  version = "6.2.4";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -40,7 +40,7 @@
+   src = fetchgit {
+     url = "https://repo.dec05eba.com/gpu-screen-recorder";
+     tag = finalAttrs.version;
+-    hash = "sha256-zp/WGP9PbngPg+qRMnfBMbbCoiRvM/SIM6NPUgC/5Kk=";
++    hash = "sha256-/ggiKbzUNR1Ca/4MC1jzfrsDRhKpHCb//sAaytWcMtA=";
+   };
+ 
+   postPatch = ''
+@@ -77,6 +77,7 @@
+   env.NIX_CFLAGS_COMPILE = "-DGSR_FFMPEG_BUNDLED";
+ 
+   mesonBuildType = "release";
++
+   mesonFlags = [
+     # Install the upstream systemd unit
+     (lib.mesonBool "systemd" true)
+@@ -84,8 +85,9 @@
+     (lib.mesonBool "portal" true)
+     # Record audio from single applications
+     (lib.mesonBool "app_audio" true)
+-    # Handle by the module
++    # Handled by the module
+     (lib.mesonBool "capabilities" false)
++    # Handled by hardware.nvidia.powerManagement.enable
+     (lib.mesonBool "nvidia_suspend_fix" false)
+     # Disable upstream static ffmpeg build
+     (lib.mesonBool "ffmpeg_static" false)
+diff --git a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
+--- a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
++++ b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
+@@ -9,7 +9,9 @@
+   gpu-screen-recorder,
+   gpu-screen-recorder-notification,
+   gsettings-desktop-schemas,
++  hwdata,
+   libcap,
++  libdecor,
+   libdrm,
+   libglvnd,
+   libpulseaudio,
+@@ -32,12 +34,13 @@
+   pkg-config,
+   wayland,
+   wayland-scanner,
++  xdg-utils,
+   wrapperDir ? "/run/wrappers/bin",
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpu-screen-recorder-ui";
+-  version = "2.0.3";
++  version = "2.0.4";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -45,7 +48,7 @@
+   src = fetchgit {
+     url = "https://repo.dec05eba.com/gpu-screen-recorder-ui";
+     tag = finalAttrs.version;
+-    hash = "sha256-O9NOBXfyZAZbg+80Iqfl1NGxNt5D/AC29CQVCsCpPww=";
++    hash = "sha256-YOzEkHt+to5WJyoAlVBMhnCKozZTD7BHNiQ73/ctvFw=";
+   };
+ 
+   depsBuildBuild = [ pkg-config ];
+@@ -76,6 +79,7 @@
+     wayland
+     pango
+     libcap
++    libdecor
+     gsettings-desktop-schemas
+     gpu-screen-recorder.ffmpeg
+     libva
+@@ -82,6 +86,7 @@
+   ];
+ 
+   mesonBuildType = "release";
++
+   mesonFlags = [
+     # must be handled in the nixos module as extra file permissions are stripped in the nix store
+     (lib.mesonBool "capabilities" false)
+@@ -96,11 +101,13 @@
+     ''
+       wrapProgram "$out/bin/gsr-ui" \
+         --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
++        --suffix XDG_DATA_DIRS : "${hwdata}/share" \
+         --prefix PATH : "${wrapperDir}" \
+         --suffix PATH : "${
+           lib.makeBinPath [
+             gpu-screen-recorder-wrapped
+             gpu-screen-recorder-notification
++            xdg-utils
+           ]
+         }"
+     '';
 diff --git a/pkgs/by-name/he/heroic/package.nix b/pkgs/by-name/he/heroic/package.nix
 --- a/pkgs/by-name/he/heroic/package.nix
 +++ b/pkgs/by-name/he/heroic/package.nix
