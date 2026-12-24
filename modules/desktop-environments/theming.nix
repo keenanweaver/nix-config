@@ -51,8 +51,10 @@ in
             accent-color = palette.${accent-lower}.hex;
             accent-fg-color = resolveVar rewaitaVars.window-bg-color;
             border-color = "transparent";
+            dark-1 = palette.surface0.hex;
+            dark-5 = palette.crust.hex;
           };
-          rewaitaTheme = lib.readFile "${rewaitaThemes}/dark/${lib.head (lib.filter (lib.hasPrefix "Catppuccin ${flavor-upper} ") (lib.attrNames (builtins.readDir "${rewaitaThemes}/dark")))}";
+          rewaitaTheme = lib.readFile "${inputs.rewaita-color-palettes}/dark/Catppuccin ${flavor-upper}.css";
           rewaitaThemes = "${inputs.rewaita}/src/themes";
           rewaitaVars = lib.listToAttrs (
             lib.concatMap (
@@ -480,6 +482,10 @@ in
     rewaita = {
       flake = false;
       url = "github:SwordPuffin/Rewaita";
+    };
+    rewaita-color-palettes = {
+      flake = false;
+      url = "github:SwordPuffin/Rewaita-Color-Palettes";
     };
   };
 }

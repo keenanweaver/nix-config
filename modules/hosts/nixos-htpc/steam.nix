@@ -24,7 +24,7 @@
             launchOptions = "GAME_WRAPPER=0 %command%";
           };
           sysBin = pkg: "/run/current-system/sw/bin/${baseNameOf (lib.getExe pkg)}";
-          sysWrapped = pkg: { exe = sysBin pkg; };
+          #sysWrapped = pkg: { exe = sysBin pkg; };
           userBin = pkg: "/etc/profiles/per-user/${config.my.user}/bin/${baseNameOf (lib.getExe pkg)}";
           wrapped = pkg: { exe = userBin pkg; };
         in
@@ -50,12 +50,17 @@
             "Jazz² Resurrection" = wrapped pkgs.jazz2;
             "Moon Child FE" = wrapped pkgs.moon-child-fe;
             Moonlight = sysBare pkgs.moonlight-qt;
+            Nightjar = sysBare pkgs.nightjar;
             "One Must Fall 2097" = wrapped pkgs.openomf;
             "Pegasus Frontend" = bare pkgs.pegasus-frontend;
             "Prince of Persia" = wrapped pkgs.sdlpop;
+            "Quiver Launcher" = bare pkgs.quiver-launcher;
+            RecompLauncher = (bare pkgs.recomplauncher) // {
+              launchOptions = "GAME_WRAPPER=0 %command% --bigpicture";
+            };
             "Ring Racers" = wrapped pkgs.ringracers;
             SM64Ex = wrapped pkgs.sm64ex;
-            "Ship of Harkinian" = sysWrapped pkgs.shipwright;
+            "Ship of Harkinian" = wrapped pkgs.shipwright;
             Slippi = wrapped inputs.slippi-nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
             "Sonic 3: Angel Island Revisited" = wrapped pkgs.local.sonic3air;
             "Sonic Robo Blast 2" = wrapped pkgs.srb2;

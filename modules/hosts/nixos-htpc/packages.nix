@@ -35,6 +35,7 @@ in
             pegasus-frontend
             sdlpop
             shadps4-qtlauncher
+            shipwright
             sm64ex
             starship-sf64
             vvvvvv

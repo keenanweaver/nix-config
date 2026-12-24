@@ -7,5 +7,6 @@
     "https://github.com/NixOS/nixpkgs/commit/b27e33d6cecab630446265b1d698cbe6042fc072.diff"
     "https://github.com/NixOS/nixpkgs/commit/6ad3b41910d54556fe05c4339e9771f664258885.diff"
     "https://github.com/NixOS/nixpkgs/pull/605696" # aurelia
+    "patches/nixpkgs/no-notes-606673.patch" # nightjar
   ];
 }

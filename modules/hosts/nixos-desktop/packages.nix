@@ -60,7 +60,6 @@ in
             audacious
             audacious-plugins
             augustus
-            bandwhich
             binsider
             bolt-launcher
             bstone
@@ -98,7 +97,6 @@ in
             hyperfine
             hypseus-singe
             igir
-            impala
             innoextract
             inputs.aaru-nix-flake.packages.${system}.default
             inputs.just-one-more-repo.packages.${system}.r2modman
@@ -201,6 +199,7 @@ in
           };
         };
       programs = {
+        bandwhich.enable = true;
         k3b.enable = true;
         rpcs3.enable = true;
       };

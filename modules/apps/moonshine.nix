@@ -13,6 +13,7 @@
         "lanInterface"
         "pciDev"
       ];
+      boot.kernelModules = [ "vhci-hcd" ];
       chaotic.mesa-git.extraPackages = lib.mkIf config.chaotic.mesa-git.enable [
         (pkgs.runCommand "ferriscope-wsi-layer" { } ''
           install -Dm644 -t $out/share/vulkan/implicit_layer.d \
@@ -36,6 +37,7 @@
             (settings.stream.video.port or 47998)
             (settings.stream.control.port or 47999)
             (settings.stream.audio.port or 48000)
+            (settings.stream.audio.microphone_port or 48001)
           ];
         });
       services.moonshine = {
@@ -178,6 +180,13 @@
               }
             ];
             compositor.gpu = config.host.pciDev;
+            dvr.enabled = true;
+            files.transfer = true;
+            stream = {
+              control.quick_suspend = true;
+              video.dynamic_hdr = true;
+            };
+            usb.enabled = true;
           };
       };
     };

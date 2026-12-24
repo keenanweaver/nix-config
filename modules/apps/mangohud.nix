@@ -308,7 +308,7 @@
               table_columns=4
               text_outline
               text_outline_thickness=2.0
-              font_file=${pkgs.readexpro}/share/fonts/ttf/ReadexPro-Regular.ttf
+              font_file=${pkgs.readexpro}/share/fonts/ttf/ReadexPro-bold.ttf
               font_size=30
               font_size_secondary=20
               fps_value=30,60

@@ -55,15 +55,40 @@ switch: pre
     nh os switch . -H {{ host }}
 
 # ══ 7) update inputs, then boot / switch ════════════════════
-update: pre
-    nix run .#write-lock
-    git add .tack
+update: pre _lock
     nix flake check --log-format internal-json -v |& nom --json
 
 # dependencies run once per invocation, so `pre` is not repeated
 update-boot: update boot
 
 update-switch: update switch
+
+# Apply nixpkgs patch list edits and new PR commits; of the inputs, only nixpkgs is updated
+update-patches: pre (_lock "nixpkgs")
+
+# PRs saved as no-notes-<number>.patch leave out release notes, which rarely apply to nixos-unstable
+[positional-arguments]
+[script('bash')]
+_lock *pins:
+    set -euo pipefail
+    shopt -s nullglob
+    lock=$(nix build --no-link --print-out-paths .#write-lock)
+    patches=(.tack/patches/nixpkgs/no-notes-*.patch)
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    for patch in "${patches[@]}"; do
+        pr=${patch##*/no-notes-}
+        pr=${pr%.patch}
+        curl -fsSL "https://github.com/NixOS/nixpkgs/pull/$pr.diff" |
+            awk '/^diff --git /{ keep = !/\/release-notes\// } keep' > "$tmp/${patch##*/}"
+        [ -s "$tmp/${patch##*/}" ] || { echo "PR $pr: empty diff" >&2; exit 1; }
+    done
+    for patch in "${patches[@]}"; do cat "$tmp/${patch##*/}" > "$patch"; done
+    "$lock/bin/write-lock" --refresh-patches "$@" || {
+        nix build --no-link .#write-lock 2>/dev/null || git restore -- .tack
+        exit 1
+    }
+    git add .tack
 
 # ══ 8) maintenance ═══════════════════════════════════════════
 clean:

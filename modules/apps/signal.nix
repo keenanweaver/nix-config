@@ -1,13 +1,11 @@
 {
-  flake.modules = {
-    homeManager.profile-workstation =
-      { pkgs, ... }:
-      {
-        home.packages = with pkgs; [ signal-desktop ];
+  flake.modules.nixos.profile-workstation =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.signal-desktop ];
+      xdg.mime.defaultApplications = {
+        "x-scheme-handler/sgnl" = "signal.desktop";
+        "x-scheme-handler/signalcaptcha" = "signal.desktop";
       };
-    nixos.profile-workstation.xdg.mime.defaultApplications = {
-      "x-scheme-handler/sgnl" = "signal.desktop";
-      "x-scheme-handler/signalcaptcha" = "signal.desktop";
     };
-  };
 }

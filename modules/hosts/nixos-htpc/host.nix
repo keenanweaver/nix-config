@@ -20,6 +20,7 @@
         coolercontrol
         secure-boot
 
+        nightjar
         obs
       ];
       boot = {
