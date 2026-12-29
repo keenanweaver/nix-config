@@ -26,11 +26,11 @@ in
 
         flatpak-games
         moonshine
+        nightjar
         obs
         obs-flatpak
         retroarch
         stream-controller
-        yeetmouse
 
         doom
       ];

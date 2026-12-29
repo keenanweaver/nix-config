@@ -1,0 +1,22 @@
+diff --git a/pkgs/development/python-modules/svg-py/default.nix b/pkgs/development/python-modules/svg-py/default.nix
+index 3c0cb45455ccab..41ff46d673a1a0 100644
+--- a/pkgs/development/python-modules/svg-py/default.nix
++++ b/pkgs/development/python-modules/svg-py/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  flit-core,
++  flit-core_3,
+   pytestCheckHook,
+   pyyaml,
+ }:
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     hash = "sha256-ZbMDjo2p0DnLB5iwQ4J3NIP/zjPsBLq7vKStF9SzF9Y=";
+   };
+ 
+-  build-system = [ flit-core ];
++  build-system = [ flit-core_3 ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook

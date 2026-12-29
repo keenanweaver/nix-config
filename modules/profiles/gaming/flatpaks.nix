@@ -85,8 +85,8 @@ in
             })
             (mkBundle {
               appId = "io.github.sonicnext_dev.marathonrecomp";
-              hash = "sha256-1nRlVTX/d9JyBFfT7fdBTdpfbSYonESVF+Ft28MGpPc=";
-              url = "https://github.com/sonicnext-dev/MarathonRecomp/releases/download/v1.0.0/MarathonRecomp-Flatpak-x86_64.zip";
+              hash = "sha256-qCXWFXwrSkSTY7xo7mnD1RCZK7U5p/47SqW6vmMjmNE=";
+              url = "https://github.com/sonicnext-dev/MarathonRecomp/releases/download/v1.0.1/MarathonRecomp-Flatpak-x86_64.zip";
             })
             "io.github.randovania.Randovania"
             "io.github.strikerx3.ymir"

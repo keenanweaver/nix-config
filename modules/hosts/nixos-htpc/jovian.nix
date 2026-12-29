@@ -18,6 +18,7 @@
         "log_buf_len=4M"
         "ttm.pages_min=2097152"
       ];
+      chaotic.mesa-git.extraPackages = [ pkgs.jovianPackages.gamescope-wsi ];
       home-manager.users.${config.my.user}.home.file = {
         # https://github.com/Jovian-Experiments/Jovian-NixOS/issues/460#issuecomment-3439375088
         ".local/share/Steam/.cef-enable-remote-debugging".text = "";
@@ -75,8 +76,15 @@
           enableZram = false; # Conflicts with zswap
         };
       };
-      my.permittedInsecurePackages = [
-        "pnpm-9.15.9" # Decky Loader
+      # Gaming mode launches its own Steam; use the configured one so nixos-steam's switches, settings and launch shell apply there too
+      nixpkgs.overlays = [
+        (_: prev: {
+          jovianPackages = prev.jovianPackages.overrideScope (
+            _: jprev: {
+              gamescope-session = jprev.gamescope-session.override { steam = config.programs.steam.package; };
+            }
+          );
+        })
       ];
       preservation.preserveAt."/persist".directories = [ config.jovian.decky-loader.stateDir ];
       programs.steam = {

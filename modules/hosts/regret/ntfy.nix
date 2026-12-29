@@ -19,7 +19,6 @@
               auth-access = [
                 "ntfybot:downloaders:wo"
                 "ntfybot:pins:wo"
-                "ntfybot:renovate:wo"
               ];
               auth-default-access = "deny-all";
               auth-users = [

@@ -440,12 +440,6 @@ in
                 qt6.qtwebengine
               ])
               ++ (with pkgs.kdePackages; [
-                (
-                  inputs.kwin-effects-better-blur-dx.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
-                    (old: {
-                      buildInputs = old.buildInputs ++ [ kdecoration ];
-                    })
-                )
                 (spectacle.override {
                   tesseractLanguages = [ "eng" ];
                 })
@@ -453,6 +447,7 @@ in
                 arianna
                 breeze
                 filelight
+                inputs.kwin-effects-better-blur-dx.packages.${pkgs.stdenv.hostPlatform.system}.default
                 kaccounts-providers
                 kcalc
                 kde-gtk-config
@@ -473,7 +468,6 @@ in
                 packagekit-qt # Discover store
                 plasma-browser-integration
                 qtimageformats
-                qtsvg # https://github.com/NixOS/nixpkgs/issues/325225
                 svgpart
                 syntax-highlighting
               ]);

@@ -1,0 +1,56 @@
+diff --git a/nixos/modules/hardware/xpadneo.nix b/nixos/modules/hardware/xpadneo.nix
+index f2cddd360c77e6..7d4478da232de4 100644
+--- a/nixos/modules/hardware/xpadneo.nix
++++ b/nixos/modules/hardware/xpadneo.nix
+@@ -97,6 +97,16 @@ in
+         for available parameters and their values.
+       '';
+     };
++
++    udevRules.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = true;
++      example = false;
++      description = ''
++        Whether to install the udev rules of xpadneo. They hide the raw HID device
++        of supported controllers, because programs such as Steam misread it.
++      '';
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -126,6 +136,8 @@ in
+     };
+ 
+     hardware.bluetooth.enable = true;
++
++    services.udev.packages = lib.mkIf cfg.udevRules.enable [ config.boot.kernelPackages.xpadneo ];
+   };
+ 
+   meta = {
+diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
+index 653f46e45c3f00..ede1abb3155510 100644
+--- a/pkgs/os-specific/linux/xpadneo/default.nix
++++ b/pkgs/os-specific/linux/xpadneo/default.nix
+@@ -6,6 +6,7 @@
+   kernelModuleMakeFlags,
+   nixosTests,
+   nix-update-script,
++  udevCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -36,6 +37,13 @@ stdenv.mkDerivation (finalAttrs: {
+   installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
+   installTargets = [ "modules_install" ];
+ 
++  postInstall = ''
++    install -Dm644 ../etc-udev-rules.d/*.rules -t $out/lib/udev/rules.d
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ udevCheckHook ];
++
+   passthru = {
+     tests.xpadneo = nixosTests.xpadneo;
+     updateScript = nix-update-script {

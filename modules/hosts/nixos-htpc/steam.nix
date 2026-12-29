@@ -49,7 +49,6 @@
             };
             "Jazz² Resurrection" = wrapped pkgs.jazz2;
             "Moon Child FE" = wrapped pkgs.moon-child-fe;
-            Moonlight = sysBare pkgs.moonlight-qt;
             Nightjar = sysBare pkgs.nightjar;
             "One Must Fall 2097" = wrapped pkgs.openomf;
             "Pegasus Frontend" = bare pkgs.pegasus-frontend;

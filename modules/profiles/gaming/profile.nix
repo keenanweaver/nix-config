@@ -70,20 +70,6 @@
           inputs.umu.overlays.default
         ];
         security.pam.loginLimits = [
-          # RPCS3
-          {
-            domain = config.my.user;
-            item = "memlock";
-            type = "hard";
-            value = "unlimited";
-          }
-          # RPCS3
-          {
-            domain = config.my.user;
-            item = "memlock";
-            type = "soft";
-            value = "unlimited";
-          }
           {
             domain = "*";
             item = "nofile";

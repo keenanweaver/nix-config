@@ -11,6 +11,7 @@
         (_final: prev: {
           gamemode = prev.gamemode.overrideAttrs (_oldAttrs: {
             version = "1.8.2-unstable-2026-06-15";
+            dontVersionCheck = true; # gamemoded --version prints only the release
             src = prev.fetchFromGitHub {
               hash = "sha256-k5pq83KceoPS/bGVur6jhvKNXGJr1KBD0v6YNGB7RMY=";
               owner = "FeralInteractive";

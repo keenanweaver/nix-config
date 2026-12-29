@@ -10,7 +10,10 @@
     nixos.profile-gaming =
       { lib, pkgs, ... }:
       let
-        gamesir = inputs.gamesir.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        # its pname (deadband) differs from the project name, which nixpkgs now rejects
+        gamesir = inputs.gamesir.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
+          dontCheckPythonMetadata = true;
+        };
       in
       {
         environment.systemPackages = [ gamesir ];

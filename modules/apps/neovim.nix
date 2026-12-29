@@ -21,7 +21,7 @@
           bash-language-server
           clang
           clang-tools
-          cmake-lint
+          # cmake-lint
           docker-compose-language-service
           dockerfile-language-server
           hadolint

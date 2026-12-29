@@ -1,30 +1,11 @@
 { inputs, ... }:
-let
-  channelsOverlay =
-    final: _prev:
-    let
-      importChannel =
-        nixpkgs:
-        import nixpkgs {
-          inherit (final) config;
-          inherit (final.stdenv.hostPlatform) system;
-        };
-    in
-    {
-      master = importChannel inputs.nixpkgs-master;
-      unstable = importChannel inputs.nixpkgs-unstable;
-    };
-in
 {
   flake.modules.nixos.profile-base =
     { lib, config, ... }:
     {
-      config.nixpkgs = {
-        config = {
-          inherit (config.my) permittedInsecurePackages;
-          allowUnfree = true;
-        };
-        overlays = [ channelsOverlay ];
+      config.nixpkgs.config = {
+        inherit (config.my) permittedInsecurePackages;
+        allowUnfree = true;
       };
       options.my.permittedInsecurePackages = lib.mkOption {
         default = [ ];
@@ -37,15 +18,8 @@ in
       _module.args.pkgs = import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
-        overlays = [
-          inputs.nyx.overlays.default
-          channelsOverlay
-        ];
+        overlays = [ inputs.nyx.overlays.default ];
       };
     };
-  flake-file.inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-    #nixpkgs-master.url = "github:NixOS/nixpkgs/master";
-    #nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-  };
+  flake-file.inputs.nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 }

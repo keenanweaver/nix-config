@@ -22,6 +22,7 @@
               "efi/memtest86/mt86plus.efi" = "${pkgs.memtest86plus}/mt86plus.efi";
               "efi/netbootxyz/netboot.xyz.efi" = "${pkgs.netbootxyz-efi}";
             };
+            enableNg = true;
             extraEntries = ''
               /Tools
               //MemTest86+

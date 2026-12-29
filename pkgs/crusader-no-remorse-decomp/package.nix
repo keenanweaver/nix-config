@@ -23,13 +23,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "crusader-no-remorse-decomp";
-  version = "1.131.1";
+  version = "1.136.0";
 
   src = fetchFromGitHub {
     owner = "sebsebseb1982";
     repo = "crusader-no-remorse-decomp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uBxesoA2BYaDlIo/mipw7MOOL0ieF6FbUsprexP+Iq8=";
+    hash = "sha256-UlQg5UFhOdgLPzM5KEGPlIO+L1TWV6qCVbwRKY7QYEY=";
   };
 
   __structuredAttrs = true;
@@ -38,8 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace src/platform/http_get.cpp \
       --replace-fail '"libcurl.so.4"' '"${lib.getLib curl}/lib/libcurl.so.4"'
-    substituteInPlace tests/core_tests.cpp \
-      --replace-fail 'C:\Games\No Regret' 'C:\\Games\\No Regret'
   '';
 
   nativeBuildInputs = [

@@ -29,7 +29,7 @@
         check-symlinks.enable = true;
         check-toml.enable = true;
         check-yaml.enable = true;
-        commitizen.enable = true;
+        commitizen.enable = false;
         detect-private-keys.enable = true;
         end-of-file-fixer = {
           enable = true;

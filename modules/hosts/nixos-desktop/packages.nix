@@ -106,7 +106,7 @@ in
             jellyfin-tui
             jiq
             jpsxdec
-            katawa-shoujo-re-engineered
+            #katawa-shoujo-re-engineered
             kdePackages.isoimagewriter
             kdePackages.kdenlive
             kdePackages.kigo
@@ -154,7 +154,7 @@ in
             podman-tui
             procs # ps
             ps3-disc-dumper
-            puddletag
+            # puddletag
             pvz-portable
             python314Packages.lnkparse3
             q2repro

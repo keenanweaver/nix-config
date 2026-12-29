@@ -25,13 +25,22 @@
           };
         };
       steam-config =
-        { lib, pkgs, ... }:
+        {
+          lib,
+          options,
+          pkgs,
+          ...
+        }:
         {
           imports = [
             inputs.nixos-steam.nixosModules.default
           ];
           programs.steam.client = {
             enable = true;
+            # its pname differs from the project name, which nixpkgs now rejects
+            applyPackage = options.programs.steam.client.applyPackage.default.overrideAttrs {
+              dontCheckPythonMetadata = true;
+            };
             clientBeta = lib.mkDefault "publicbeta";
             defaultCompatTool = "Proton-Wineland Latest";
             environment.STEAM_GAME_LAUNCH_SHELL = "${pkgs.writeShellScript "game-launch-shell" ''

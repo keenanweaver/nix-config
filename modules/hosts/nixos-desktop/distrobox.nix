@@ -47,10 +47,9 @@
                 cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release ..
                 make && sudo make install
                 popd
-              elif [[ "$CONTAINER_ID" =~ ^cachyos ]]; then
+              elif [[ "$CONTAINER_ID" =~ ^steambox ]]; then
                 sudo pacman -Syu --needed --noconfirm \
                   breeze                              \
-                  cachyos-gaming-meta                 \
                   kde-gtk-config                      \
                   lib32-mesa                          \
                   lib32-vulkan-radeon                 \
@@ -71,11 +70,11 @@
             {
               bash.initExtra = lib.mkAfter exodosPath;
               distrobox.containers = {
-                cachyos.image = "docker.io/cachyos/cachyos:latest";
                 exodos = {
                   image = "docker.io/library/ubuntu:24.04";
                   init = true;
                 };
+                steambox.image = "ghcr.io/ublue-os/steambox:latest";
               };
               zsh.initContent = lib.mkAfter exodosPath;
             };

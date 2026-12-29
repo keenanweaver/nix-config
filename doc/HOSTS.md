@@ -90,6 +90,28 @@
 - EasySMX X05
 - Sony Dualsense Controller
 
+### VR
+
+- Valve Steam Frame
+
+## Notes
+
+### Steam Frame
+
+[`vr.nix`](../modules/hosts/nixos-htpc/vr.nix) sets up Steam Link streaming
+through SteamVR over the wireless adapter.
+
+1. Plug the adapter into a USB 3 port. Check that `iw reg get` shows
+   `country US` and that `rfkill list` shows nothing blocked (`nmcli radio wifi on` otherwise).
+1. Install SteamVR. Its beta branch is set from Nix and applies once it is
+   installed.
+1. On the Frame, pair the adapter in Settings → Remote Play. Then go to
+   Streaming Status → this host → Advanced → **Stream VR Without Game**.
+1. Start SteamVR on the HTPC before launching a VR game from the headset.
+   Otherwise the launch hangs on "opening game" (SteamVR-for-Linux #962).
+1. If pairing fails, run Valve's
+   [`frame-dongle-troubleshoot.sh`][frame-dongle].
+
 # `nixos-laptop`
 
 ## Notes
@@ -103,3 +125,5 @@
 1. Enable Custom Mode.
 1. Choose Delete All Keys
 1. F10 to save & exit.
+
+[frame-dongle]: https://github.com/ValveSoftware/SteamVR-for-Linux/blob/master/frame-dongle-troubleshoot.sh

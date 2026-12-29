@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 {
   flake.modules.nixos = {
     cachyos-kernel = {
@@ -7,7 +7,22 @@
         extra-substituters = [ "https://cache.lantian.pub/lantian" ];
         extra-trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
       };
-      nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
+      nixpkgs.overlays = [
+        inputs.nix-cachyos-kernel.overlays.pinned
+        (final: prev: {
+          cachyosKernels = lib.mapAttrs (
+            _: set:
+            if set ? extend then
+              set.extend (
+                kfinal: _: {
+                  xpadneo = kfinal.callPackage "${final.path}/pkgs/os-specific/linux/xpadneo" { };
+                }
+              )
+            else
+              set
+          ) prev.cachyosKernels;
+        })
+      ];
     };
     profile-base =
       { lib, pkgs, ... }:
