@@ -6,18 +6,6 @@
       pkgs,
       ...
     }:
-    let
-      # One fastmcp 3 test fails; drop with https://github.com/NixOS/nixpkgs/pull/563493
-      mcp-nixos = pkgs.mcp-nixos.override {
-        python3Packages = pkgs.python3Packages.overrideScope (
-          _: prev: {
-            fastmcp = prev.fastmcp.overridePythonAttrs (old: {
-              disabledTests = old.disabledTests ++ [ "test_storage_data_structure" ];
-            });
-          }
-        );
-      };
-    in
     {
       programs = {
         claude-code = {
@@ -31,7 +19,7 @@
         };
         mcp = {
           enable = true;
-          servers.nix.command = lib.getExe mcp-nixos;
+          servers.nix.command = lib.getExe pkgs.mcp-nixos;
         };
       };
     };

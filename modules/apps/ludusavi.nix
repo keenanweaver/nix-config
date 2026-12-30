@@ -79,14 +79,18 @@ in
           theme = "dark";
         };
       };
-      systemd.user.services.ludusavi.Service.ExecStartPost = [
-        (lib.escapeShellArgs [
-          (lib.getExe config.programs.rclone.package)
-          "copy"
-          cfg.settings.backup.path
-          "${site.nas.mountRoot}/Games/Saves/ludusavi/${osConfig.networking.hostName}"
-        ])
-        "${lib.getExe pkgs.libnotify} 'Ludusavi' 'Backup completed' -i com.mtkennerly.ludusavi -a 'Ludusavi'"
-      ];
+      systemd.user.services.ludusavi.Service = {
+        ExecStartPost = [
+          (lib.escapeShellArgs [
+            (lib.getExe config.programs.rclone.package)
+            "copy"
+            cfg.settings.backup.path
+            "${site.nas.mountRoot}/Games/Saves/ludusavi/${osConfig.networking.hostName}"
+          ])
+          "${lib.getExe pkgs.libnotify} 'Ludusavi' 'Backup completed' -i com.mtkennerly.ludusavi -a 'Ludusavi'"
+        ];
+        Restart = "on-failure";
+        RestartSec = 30;
+      };
     };
 }

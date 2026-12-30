@@ -92,7 +92,7 @@ _lock *pins:
 
 # ══ 8) maintenance ═══════════════════════════════════════════
 clean:
-    nh clean all
+    nh clean all --keep 3 --keep-since 14d
 
 # ══ Local packages ═══════════════════════════════════════════
 # Update every local package in ./pkgs to its latest upstream version

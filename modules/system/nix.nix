@@ -14,7 +14,7 @@
             "pipe-operators"
           ];
           extra-substituters = [
-            "https://cache.numtide.com"
+            "https://cache.numtide.com?priority=50"
             "https://cache.thalheim.io"
             "https://nix-community.cachix.org"
           ];

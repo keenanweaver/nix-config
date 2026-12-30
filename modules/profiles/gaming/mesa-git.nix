@@ -22,7 +22,10 @@
       ];
     };
     nixos.profile-gaming = {
-      chaotic.mesa-git.enable = true;
+      chaotic.mesa-git = {
+        enable = true;
+        fallbackSpecialisation = false;
+      };
       services.mesa-cache-cleanup.enable = true;
     };
   };
