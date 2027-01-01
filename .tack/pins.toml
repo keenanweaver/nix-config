@@ -162,7 +162,7 @@ follows = { nixpkgs = "nixpkgs" }
 
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
-patches = ["https://github.com/NixOS/nixpkgs/compare/d9475f3f6bcacd364472d34db4fe08a0b72f8573...6dfff1719fa3c791768826b2193694fd8136895c.diff", "https://github.com/NixOS/nixpkgs/pull/606692", "https://github.com/NixOS/nixpkgs/pull/609134"]
+patches = ["https://github.com/NixOS/nixpkgs/compare/d9475f3f6bcacd364472d34db4fe08a0b72f8573...6dfff1719fa3c791768826b2193694fd8136895c.diff", "https://github.com/NixOS/nixpkgs/pull/606692", "https://github.com/NixOS/nixpkgs/pull/608795"]
 
 [inputs.noctalia]
 url = "github:noctalia-dev/noctalia/cachix"

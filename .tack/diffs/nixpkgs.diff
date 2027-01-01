@@ -92,6 +92,343 @@ diff --git a/pkgs/by-name/co/comet-gog/package.nix b/pkgs/by-name/co/comet-gog/p
    passthru.dummy-service = stdenv.mkDerivation {
      pname = "galaxy-dummy-service";
      inherit (finalAttrs) version src;
+diff --git a/pkgs/by-name/do/dosbox-staging/fix-system-libs.patch b/pkgs/by-name/do/dosbox-staging/fix-system-libs.patch
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/do/dosbox-staging/fix-system-libs.patch
+@@ -0,0 +1,105 @@
++From e97e927c198960c809d18fae53280554ed0c975f Mon Sep 17 00:00:00 2001
++From: Rui Chen <rui@chenrui.dev>
++Date: Tue, 8 Sep 2026 08:01:52 -0400
++Subject: [PATCH] build: Fix system-library packaging
++
++Signed-off-by: Rui Chen <rui@chenrui.dev>
++---
++ CMakeLists.txt                     | 1 +
++ cmake/add_install_rules.cmake      | 2 +-
++ src/gui/render/opengl_renderer.cpp | 2 +-
++ src/gui/render/sdl_renderer.cpp    | 2 +-
++ src/libs/decoders/CMakeLists.txt   | 2 +-
++ src/libs/manymouse/CMakeLists.txt  | 4 ++++
++ src/midi/CMakeLists.txt            | 4 ++++
++ 7 files changed, 13 insertions(+), 4 deletions(-)
++
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 679470e64a7fd9cdbf7ff630a18fa0e527a80bff..95934e1345f428a1f29325930a419ddd0d60dfb8 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -539,6 +539,7 @@ if(LIBATOMIC)
++ endif()
++ 
++ target_link_libraries(libdosboxcommon PRIVATE
+++  $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
++   $<IF:$<TARGET_EXISTS:iir::iir>,iir::iir,iir::iir_static>
++   loguru
++   libdecoders
++diff --git a/cmake/add_install_rules.cmake b/cmake/add_install_rules.cmake
++index 3a66663828107c2d960f4ba19ebed8146e0bc644..ce153a6bd15a4ff7c6a8c3ecc51fe8004ea5af27 100644
++--- a/cmake/add_install_rules.cmake
+++++ b/cmake/add_install_rules.cmake
++@@ -41,7 +41,7 @@ function(add_install_rules)
++     endforeach()
++ 
++     # Bundle the resources
++-    install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/${RESOURCE_COPY_PATH}"
+++    install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/${RESOURCE_COPY_PATH}/"
++             DESTINATION "${INSTALL_DIR_RESOURCES}")
++ 
++     # Bundle required licenses
++diff --git a/src/gui/render/opengl_renderer.cpp b/src/gui/render/opengl_renderer.cpp
++index 914a3bd9a6b9a8ac4393243be87eb4d2fe21be81..f80c755585e57952dc0e544159229001a0f3fc09 100644
++--- a/src/gui/render/opengl_renderer.cpp
+++++ b/src/gui/render/opengl_renderer.cpp
++@@ -93,7 +93,7 @@ SDL_Window* OpenGlRenderer::CreateSdlWindow(const int x, const int y,
++ 	auto flags = sdl_window_flags;
++ 	flags |= SDL_WINDOW_OPENGL;
++ 
++-#ifdef MACOSX
+++#if defined(MACOSX) && defined(SDL_HINT_MAC_COLOR_SPACE)
++ 	SDL_SetHint(SDL_HINT_MAC_COLOR_SPACE, "displayp3");
++ #endif
++ 
++diff --git a/src/gui/render/sdl_renderer.cpp b/src/gui/render/sdl_renderer.cpp
++index 2736d57830d7313fc53a5521b8363d13b39c270c..f8590a5cd106cac1a62e8b126770eaf53269c80c 100644
++--- a/src/gui/render/sdl_renderer.cpp
+++++ b/src/gui/render/sdl_renderer.cpp
++@@ -23,7 +23,7 @@ SdlRenderer::SdlRenderer(const int x, const int y, const int width,
++ {
++ 	auto flags = sdl_window_flags | OpenGlDriverCrashWorkaround(render_driver);
++ 
++-#ifdef MACOSX
+++#if defined(MACOSX) && defined(SDL_HINT_MAC_COLOR_SPACE)
++ 	SDL_SetHint(SDL_HINT_MAC_COLOR_SPACE, "srgb");
++ #endif
++ 
++diff --git a/src/libs/decoders/CMakeLists.txt b/src/libs/decoders/CMakeLists.txt
++index 7b2433588d20bc4374b71021322497084b563bc8..a669d24636e7abdf5548b4d6f251c62619f0a85a 100644
++--- a/src/libs/decoders/CMakeLists.txt
+++++ b/src/libs/decoders/CMakeLists.txt
++@@ -20,7 +20,7 @@ if(USE_SYSTEM_LIBS)
++     libdecoders PRIVATE ${OPUSFILE_CFLAGS_OTHER}
++   )
++   target_link_libraries(
++-    libdecoders PRIVATE ${OPUSFILE_LIBRARIES}
+++    libdecoders PRIVATE PkgConfig::OPUSFILE
++   )
++ else()
++   find_package(OpusFile REQUIRED)
++diff --git a/src/libs/manymouse/CMakeLists.txt b/src/libs/manymouse/CMakeLists.txt
++index 5eee6c1994f55fc27a0c86aaf5efd3e1ee418818..964a2a4c2ffcc7e7a0d2bc37333c28b07e192bf7 100644
++--- a/src/libs/manymouse/CMakeLists.txt
+++++ b/src/libs/manymouse/CMakeLists.txt
++@@ -14,4 +14,8 @@ if(C_MANYMOUSE)
++     $<IF:$<BOOL:${SUPPORT_XINPUT2}>,${X11_Xinput_LIB},>
++   )
++ 
+++  if (DOSBOX_PLATFORM_MACOS)
+++    target_link_libraries(libmanymouse PRIVATE ${IOKit_LIBRARIES})
+++  endif()
+++
++ endif()
++diff --git a/src/midi/CMakeLists.txt b/src/midi/CMakeLists.txt
++index f43d0cfb4af80b760e785e040648039ad142ca98..dc47fd525bd4cbfbba4358f585cec63145608965 100644
++--- a/src/midi/CMakeLists.txt
+++++ b/src/midi/CMakeLists.txt
++@@ -24,3 +24,7 @@ if (C_COREMIDI)
++   target_link_libraries(libdosboxcommon PRIVATE "-framework CoreFoundation")
++   target_link_libraries(libdosboxcommon PRIVATE "-framework CoreMIDI")
++ endif()
+++
+++if (C_COREAUDIO)
+++  target_link_libraries(libdosboxcommon PRIVATE "-framework AudioToolbox")
+++endif()
+diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
+--- a/pkgs/by-name/do/dosbox-staging/package.nix
++++ b/pkgs/by-name/do/dosbox-staging/package.nix
+@@ -1,125 +1,140 @@
+ {
+   lib,
++  stdenv,
++  fetchFromGitHub,
+   SDL2,
+-  SDL2_net,
++  SDL2_image,
+   alsa-lib,
+-  fetchFromGitHub,
++  asio,
++  cmake,
+   fluidsynth,
+-  gitUpdater,
+-  glib,
+   gtest,
+   iir1,
+   libGL,
+-  libGLU,
+-  libjack2,
+   libmt32emu,
+   libogg,
+   libpng,
+-  libpulseaudio,
+   libslirp,
+-  libsndfile,
+-  makeWrapper,
+-  meson,
+-  ninja,
++  libtiff,
++  libwebp,
++  libx11,
++  libxi,
++  nix-update-script,
++  nuked-sc55-clap,
+   opusfile,
+   pkg-config,
+   speexdsp,
+-  stdenv,
+-  testers,
++  versionCheckHook,
+   zlib-ng,
++  withNukedSc55 ? lib.meta.availableOn stdenv.hostPlatform nuked-sc55-clap,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dosbox-staging";
+-  version = "0.82.2";
+-  shortRev = "f8c24f8";
++  version = "0.83.1";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "dosbox-staging";
+     repo = "dosbox-staging";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-u9W6TfHF+BNeoExcx98kCVJu1BNwWnvjBEg84evMnBw=";
++    hash = "sha256-fTtNg6NSmsFTozmDKuvX0PnAT3b49DRMQh/XFJx6aFU=";
++    leaveDotGit = true;
++
++    postFetch = ''
++      git -C $out rev-parse --short=5 HEAD > $out/COMMIT
++      rm -rf $out/.git
++    '';
+   };
+ 
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  patches = [
++    # Fix building with system libraries, https://github.com/dosbox-staging/dosbox-staging/pull/5046
++    ./fix-system-libs.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'set(BUILD_GIT_HASH "?")' "set(BUILD_GIT_HASH \"$(cat COMMIT)\")"
++
++    substituteInPlace cmake/add_install_rules.cmake \
++      --replace-fail 'if (DOSBOX_PLATFORM_LINUX)' 'if (DOSBOX_PLATFORM_LINUX OR DOSBOX_PLATFORM_MACOS)'
++
++    substituteInPlace src/network/ethernet_slirp.cpp \
++      --replace-fail '"libslirp.so.0"' '"${lib.getLib libslirp}/lib/libslirp.so.0"' \
++      --replace-fail '"libslirp.dylib"' '"${lib.getLib libslirp}/lib/libslirp.dylib"'
++  '';
++
+   nativeBuildInputs = [
+-    gtest
+-    makeWrapper
+-    meson
+-    ninja
++    cmake
+     pkg-config
+   ];
+ 
+   buildInputs = [
+     SDL2
+-    SDL2_net
++    SDL2_image
++    asio
+     fluidsynth
+-    glib
+     iir1
+     libGL
+-    libGLU
+-    libjack2
+     libmt32emu
+     libogg
+     libpng
+-    libpulseaudio
+-    libslirp
+-    libsndfile
++    libtiff
++    libwebp
+     opusfile
+     speexdsp
+     zlib-ng
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
++    libx11
++    libxi
++  ];
+ 
+-  outputs = [
+-    "out"
+-    "man"
++  cmakeFlags = [
++    (lib.cmakeBool "USE_SYSTEM_LIBS" true)
++    (lib.cmakeBool "OPT_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "OPT_XINPUT" stdenv.hostPlatform.isLinux)
+   ];
+ 
+-  # replace instances of the get-version.sh script that uses git in meson.build with manual values
+-  postPatch = ''
+-    substituteInPlace meson.build \
+-      --replace-fail "meson.project_source_root() + '/scripts/get-version.sh'," "'printf'," \
+-      --replace-fail "'version', check: true," "'${finalAttrs.version}', check: true," \
+-      --replace-fail "'./scripts/get-version.sh', 'hash'," "'printf', '${
+-        builtins.substring 0 5 finalAttrs.shortRev
+-      }',"
+-  '';
++  doCheck = true;
++
++  checkInputs = [
++    gtest
++  ];
+ 
+   postInstall = ''
+-    install -Dm644 $src/contrib/linux/org.dosbox-staging.dosbox-staging.desktop $out/share/applications/
++    ln -s dosbox $out/bin/dosbox-staging
++    ln -s dosbox.1 $man/share/man/man1/dosbox-staging.1
++    substituteInPlace $out/share/applications/org.dosbox_staging.dosbox_staging.desktop \
++      --replace-fail "Exec=dosbox" "Exec=dosbox-staging"
++  ''
++  + lib.optionalString withNukedSc55 ''
++    mkdir -p $out/share/dosbox-staging/plugins
++    ln -s ${nuked-sc55-clap}/lib/clap/Nuked-SC55.clap $out/share/dosbox-staging/plugins/
+   '';
+ 
+-  # Rename binary, add a wrapper, and copy manual to avoid conflict with
+-  # original dosbox. Doing it this way allows us to work with frontends and
+-  # launchers that expect the binary to be named dosbox, but get out of the way
+-  # of vanilla dosbox if the user desires to install that as well.
+-  postFixup = ''
+-    mv $out/bin/dosbox $out/bin/dosbox-staging
+-    makeWrapper $out/bin/dosbox-staging $out/bin/dosbox
++  doInstallCheck = true;
+ 
+-    substituteInPlace \
+-        $out/share/applications/org.dosbox-staging.dosbox-staging.desktop \
+-        --replace-fail $'\nExec=dosbox\n' $'\nExec=dosbox-staging\n'
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
+ 
+-    pushd $man/share/man/man1/
+-    ln -s dosbox.1.gz dosbox-staging.1.gz
+-    popd
+-  '';
+-
+-  passthru = {
+-    tests = {
+-      version = testers.testVersion {
+-        package = finalAttrs.finalPackage;
+-        command = "dosbox --version";
+-      };
+-    };
+-    updateScript = gitUpdater {
+-      rev-prefix = "v";
+-    };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v([0-9.]+)$"
++    ];
+   };
+ 
+   meta = {
+-    homepage = "https://dosbox-staging.github.io/";
+     description = "Modernized DOS emulator; DOSBox fork";
+     longDescription = ''
+       DOSBox Staging is an attempt to revitalize DOSBox's development
+@@ -127,11 +142,15 @@
+       existing DOSBox codebase while leveraging modern development tools and
+       practices.
+     '';
++    homepage = "https://dosbox-staging.github.io/";
++    changelog = "https://github.com/dosbox-staging/dosbox-staging/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [
+       Zaechus
++      keenanweaver
+     ];
+     platforms = lib.platforms.unix;
++    mainProgram = "dosbox-staging";
+     priority = 101;
+   };
+ })
 diff --git a/pkgs/by-name/he/heroic/package.nix b/pkgs/by-name/he/heroic/package.nix
 --- a/pkgs/by-name/he/heroic/package.nix
 +++ b/pkgs/by-name/he/heroic/package.nix
@@ -388,49 +725,82 @@ diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/hero
  
    passthru = {
      inherit epic-integration;
-diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
---- a/pkgs/development/python-modules/fastmcp/default.nix
-+++ b/pkgs/development/python-modules/fastmcp/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastmcp";
--  version = "3.4.7";
-+  version = "3.4.18";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -37,12 +37,12 @@
-     owner = "PrefectHQ";
-     repo = "fastmcp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EysVbtFbop5ENupc9T5EmtUSZ8osVtQSzpwa6rea/OQ=";
-+    hash = "sha256-iNoXwka9GNKQ/zEQO9K2BGh3yB322JRfYwgsUtVWo0E=";
-   };
- 
-   patches = [
-     # Fix python 3.14 compatibility (https://github.com/PrefectHQ/fastmcp/pull/4796)
--    # TODO: remove when updating to the next release
-+    # TODO: remove when updating to a release that includes this fix
-     (fetchpatch {
-       url = "https://github.com/PrefectHQ/fastmcp/commit/6be0ac8e15d35ff8f5121266855bc34c1158c9a1.patch";
-       includes = [ "fastmcp_slim/fastmcp/tools/function_tool.py" ];
-@@ -119,11 +119,15 @@
- 
-     # Requires prefab-ui (optional dependency)
-     # https://github.com/NixOS/nixpkgs/pull/510123 adds the prefab-ui package.
-+    "TestPickerForm"
-     "TestPrefabAppConfig"
-     "test_doc_examples_quality"
-     "test_run_dev_apps_with_host"
-     "test_run_dev_apps_log_panel_propagation"
- 
-+    # AssertionError: extra 'issuer': None field with mcp_1 1.30.0
-+    "test_storage_data_structure"
+diff --git a/pkgs/by-name/nu/nuked-sc55-clap/package.nix b/pkgs/by-name/nu/nuked-sc55-clap/package.nix
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/nu/nuked-sc55-clap/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  fetchpatch2,
++  nix-update-script,
++  pkg-config,
++  speexdsp,
++  writableTmpDirAsHomeHook,
++}:
 +
-     # AssertionError: assert 'INFO' == 'DEBUG'
-     "test_temporary_settings"
- 
++stdenv.mkDerivation (finalAttrs: {
++  pname = "nuked-sc55-clap";
++  version = "0.12.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "johnnovak";
++    repo = "Nuked-SC55-CLAP";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-SWGREqAfnq/7KEAbAtE2m8p1QlyqW84szlgkUFmdex4=";
++  };
++
++  # fix missing size_t on Darwin
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/jcmoyer/Nuked-SC55/commit/326cdb4025a85e8d84fd3aa1f5803d562523b2ec.patch?full_index=1";
++      hash = "sha256-B1GxMTtHTh7FkOorWZABgUWXdAgyrg2wQiLxuwcuG24=";
++      extraPrefix = "src/nuked-sc55/";
++      name = "include-cstddef.patch";
++      stripLen = 2;
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ writableTmpDirAsHomeHook ];
++
++  buildInputs = [
++    speexdsp
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/clap
++    cp -r Nuked-SC55.clap $out/lib/clap/
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLAP plugin of the Nuked SC-55 Roland SC-55 emulator";
++    longDescription = ''
++      Emulates the Roland SC-55 family of Sound Canvas synthesizers. The
++      original ROM files are required and are not included.
++    '';
++    homepage = "https://github.com/johnnovak/Nuked-SC55-CLAP";
++    changelog = "https://github.com/johnnovak/Nuked-SC55-CLAP/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
 diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
 --- a/pkgs/os-specific/linux/xpadneo/default.nix
 +++ b/pkgs/os-specific/linux/xpadneo/default.nix
@@ -459,7 +829,7 @@ diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -644,6 +644,7 @@
+@@ -645,6 +645,7 @@
    collada2gltf = throw "collada2gltf has been removed from Nixpkgs, as it has been unmaintained upstream for 5 years and does not build with supported GCC versions"; # Added 2025-08-08
    colloid-kde = throw "'colloid-kde' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
    colorstorm = throw "'colorstorm' has been removed because it was unmaintained in nixpkgs and upstream was rewritten."; # Added 2025-06-15
@@ -470,7 +840,7 @@ diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1693,8 +1693,6 @@
+@@ -1692,8 +1692,6 @@
  
    cmdpack = callPackages ../tools/misc/cmdpack { };
  

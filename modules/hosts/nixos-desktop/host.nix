@@ -26,7 +26,6 @@ in
 
         flatpak-games
         moonshine
-        nightjar
         obs
         obs-flatpak
         retroarch
@@ -61,7 +60,7 @@ in
       host = {
         cpu = "7950X3D";
         cpuHasVcache = true;
-        fpsLimit = "324,0,240,120,60,30";
+        fpsLimit = "240,0,120,60,30";
         gpu = "7900XTX";
         lanInterface = "enp10s0";
         pciDev = "0000:03:00.0";

@@ -1,7 +1,6 @@
 {
   description = "Keenan's NixOS configuration";
 
-  # inputs live in .tack (generated from flake-file.inputs by `nix run .#write-tack`)
   outputs =
     { self, ... }@args:
     let

@@ -15,3 +15,5 @@
 - Add configs for work
 - Flatpak runtimes: update all runtimes to 26.08 when available. mesa-git
 - MiSTer/`nixos-htpc` save sync in `regret` pi
+- Move secrets to a private repo
+- Set up Yubikey
