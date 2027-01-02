@@ -147,7 +147,7 @@ in
             ];
             pointerCursor.enable = true;
             sessionVariables = {
-              GTK_THEME = "Catppuccin-GTK-Lavender-Dark";
+              GTK_THEME = "Catppuccin-GTK-${accent-upper}-Dark";
               GTK_USE_PORTAL = "1";
               LS_COLORS = "$(${lib.getExe pkgs.vivid} generate catppuccin-${flavor-lower})";
               XCURSOR_NAME = cursor-theme;

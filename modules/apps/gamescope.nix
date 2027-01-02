@@ -21,8 +21,8 @@
       { pkgs, ... }:
       {
         nixpkgs.overlays = [
-          (_final: _prev: {
-            gamescope = pkgs.gamescope_git;
+          (final: _prev: {
+            gamescope = final.gamescope_git;
           })
         ];
         programs.gamescope = {

@@ -1,3 +1,7 @@
+{ config, ... }:
+let
+  inherit (config.site.nas) mountRoot;
+in
 {
   flake.modules.homeManager.profile-base =
     { lib, config, ... }:
@@ -23,7 +27,7 @@
               continuation_prompt = "[╰╴](lavender)[⋯ ](overlay1)";
               directory = {
                 substitutions = {
-                  "/mnt/crusader/Projects" = "󰉋 proj";
+                  "${mountRoot}/Projects" = "󰉋 proj";
                   "󰉋 proj/Codeberg" = " cb";
                 };
                 truncation_symbol = "…/";

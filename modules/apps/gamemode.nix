@@ -49,7 +49,7 @@
                     scxctl stop
 
                     notify-send -t 3000 -u low "" \
-                      "${lib.optionalString plasma "Enabling Night Light<br>Disabling scx_cake"}" \
+                      "${lib.optionalString plasma "Enabling Night Light<br>"}Disabling scx_cake" \
                       -i ${icon} -a "GameMode"
                   ''
                   + lib.optionalString plasma ''
@@ -77,7 +77,7 @@
                     fi
 
                     notify-send -t 3000 -u low "" \
-                      "${lib.optionalString plasma "Disabling Night Light"}<br>Enabling scx_cake" \
+                      "${lib.optionalString plasma "Disabling Night Light<br>"}Enabling scx_cake" \
                       -i ${icon} -a "GameMode"
                   ''
                   + lib.optionalString plasma ''

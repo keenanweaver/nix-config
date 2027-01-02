@@ -171,10 +171,6 @@ url = "github:noctalia-dev/noctalia/cachix"
 url = "github:keenanweaver/nix-nonfree"
 type = "fetch"
 
-[inputs.nur]
-url = "github:nix-community/NUR"
-follows = { flake-parts = "flake-parts", nixpkgs = "nixpkgs" }
-
 [inputs.nur-packages-bandithedoge]
 url = "github:bandithedoge/nur-packages"
 follows = { flake-parts = "flake-parts" }

@@ -65,6 +65,7 @@ in
         my.permittedInsecurePackages = [ "olm-3.2.16" ]; # Neochat
         nix.settings = self.lib.mkCacheSettings [ config.caches.tokidoki ];
         nixpkgs.overlays = [ inputs.nix-gaming-edge.overlays.default ];
+        preservation.preserveAt."/persist".directories = [ "/var/lib/fwupd" ];
         programs = {
           appimage = {
             enable = true;

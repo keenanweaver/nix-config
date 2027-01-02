@@ -11,20 +11,9 @@ in
           hosts = lib.mapAttrs' (name: ip: lib.nameValuePair ip [ name ]) site.network.hosts;
           nftables.enable = true;
         };
-        services = {
-          avahi = {
-            nssmdns4 = true;
-            settings.publish = {
-              enable = lib.mkDefault true;
-              disable-publishing = false;
-              publish-addresses = true;
-              publish-workstation = true;
-            };
-          };
-          resolved = {
-            enable = true;
-            settings.Resolve.LLMNR = "false";
-          };
+        services.resolved = {
+          enable = true;
+          settings.Resolve.LLMNR = "false";
         };
       };
     profile-desktop =

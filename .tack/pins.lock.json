@@ -42,7 +42,6 @@
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "noctalia": "github:noctalia-dev/noctalia/cachix",
     "nonfree": "github:keenanweaver/nix-nonfree",
-    "nur": "github:nix-community/NUR",
     "nur-packages-bandithedoge": "github:bandithedoge/nur-packages",
     "nyx": "github:chaotic-cx/nyx/nyxpkgs-unstable",
     "openmw-nix": "git+https://codeberg.org/Keenan/openmw-nix.git",
@@ -489,15 +488,6 @@
     "narHash": "sha256-0QOJlZQ1+bQe4/WimlfmZrr2EaxBacNOfADMiC6TQRs=",
     "lastModified": 1778523740,
     "archive": null
-  },
-  "nur": {
-    "type": "github",
-    "owner": "nix-community",
-    "repo": "NUR",
-    "rev": "ef01fa96846dd27df5a0bf68d31a9b2669e00bee",
-    "narHash": "sha256-Yjxo/SdZBlGJqXw/tTe26YF5wpJdUaGIEAMGVVWGSLU=",
-    "lastModified": 1798824769,
-    "public": true
   },
   "nur-packages-bandithedoge": {
     "type": "github",

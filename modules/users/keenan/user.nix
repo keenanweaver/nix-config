@@ -22,10 +22,8 @@
             description = config.my.fullName;
             extraGroups = [
               "input"
-              "uinput"
               "video"
               "wheel"
-              "ydotool"
             ];
             hashedPasswordFile = config.sops.secrets."users/${config.my.user}/password".path;
             isNormalUser = true;
@@ -81,6 +79,10 @@
             path = "${home}/.ssh/id_ed25519";
           };
         };
+        users.users.${user}.extraGroups = [
+          "uinput"
+          "ydotool"
+        ];
       };
   };
 }

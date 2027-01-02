@@ -12,14 +12,11 @@
         enable = true;
         preserveAt."/persist" = {
           directories = [
-            "/var/db/sudo/lectured"
             "/var/lib/fail2ban"
-            "/var/lib/fwupd"
             {
               directory = "/var/lib/nixos";
               inInitrd = true;
             }
-            "/var/lib/power-profiles-daemon"
             "/var/lib/systemd"
             "/var/log"
           ];
