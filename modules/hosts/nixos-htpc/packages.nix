@@ -5,9 +5,13 @@
   ...
 }:
 let
-  inherit (config) roms;
+  inherit (config) caches roms;
 in
 {
+  caches.slippi = {
+    key = "slippi-nix.cachix.org-1:2qnPHiOxTRpzgLEtx6K4kXq/ySDg7zHEJ58J6xNDvBo=";
+    url = "https://slippi-nix.cachix.org";
+  };
   configurations.nixos.nixos-htpc.module =
     {
       config,
@@ -52,12 +56,7 @@ in
             rootSlpPath = "${config.home.homeDirectory}/Games/slippi";
           };
         };
-      nix.settings = {
-        extra-substituters = [ "https://slippi-nix.cachix.org" ];
-        extra-trusted-public-keys = [
-          "slippi-nix.cachix.org-1:2qnPHiOxTRpzgLEtx6K4kXq/ySDg7zHEJ58J6xNDvBo="
-        ];
-      };
+      nix.settings = self.lib.mkCacheSettings [ caches.slippi ];
       system.extraDependencies =
         with roms;
         self.lib.pinRoms pkgs [

@@ -7,7 +7,7 @@
       inherit (config.users.users.${user}) home;
       accountsServiceUser = pkgs.writeText "accountsservice-${user}" ''
         [User]
-        Email=keenanweaver@protonmail.com
+        Email=${config.my.email}
         Icon=/var/lib/AccountsService/icons/${user}
         SystemAccount=false
       '';

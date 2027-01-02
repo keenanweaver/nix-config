@@ -1,5 +1,23 @@
-{ self, inputs, ... }:
 {
+  self,
+  inputs,
+  config,
+  ...
+}:
+let
+  inherit (config) caches;
+in
+{
+  caches = {
+    bandithedoge = {
+      key = "bandithedoge.cachix.org-1:ZtcHw1anyEa4t6H8m3o/ctYFrwYFPAwoENSvofamE6g=";
+      url = "https://bandithedoge.cachix.org";
+    };
+    just-one-more = {
+      key = "just-one-more-cache.cachix.org-1:4nShcKEgcUEVlJqKFrgDwoGfqLnw5KPG4UDTV02jnr4=";
+      url = "https://just-one-more-cache.cachix.org";
+    };
+  };
   flake.modules = {
     homeManager.profile-gaming =
       {
@@ -56,16 +74,13 @@
           ];
         };
         home-manager.sharedModules = [ self.modules.homeManager.profile-gaming ];
-        nix.settings = {
-          extra-substituters = [
-            "https://bandithedoge.cachix.org"
-            "https://just-one-more-cache.cachix.org"
-          ];
-          extra-trusted-public-keys = [
-            "bandithedoge.cachix.org-1:ZtcHw1anyEa4t6H8m3o/ctYFrwYFPAwoENSvofamE6g="
-            "just-one-more-cache.cachix.org-1:4nShcKEgcUEVlJqKFrgDwoGfqLnw5KPG4UDTV02jnr4="
-          ];
-        };
+        nix.settings = self.lib.mkCacheSettings (
+          with caches;
+          [
+            bandithedoge
+            just-one-more
+          ]
+        );
         nixpkgs.overlays = [
           inputs.umu.overlays.default
         ];

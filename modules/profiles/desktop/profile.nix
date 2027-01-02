@@ -8,6 +8,10 @@ let
   inherit (config.site) nas;
 in
 {
+  caches.tokidoki = {
+    key = "tokidoki:MD4VWt3kK8Fmz3jkiGoNRJIW31/QAm7l1Dcgz2Xa4hk=";
+    url = "https://nix-cache.tokidoki.dev/tokidoki";
+  };
   flake.modules = {
     homeManager.profile-desktop = {
       imports = with self.modules.homeManager; [
@@ -59,14 +63,7 @@ in
         };
         home-manager.sharedModules = [ self.modules.homeManager.profile-desktop ];
         my.permittedInsecurePackages = [ "olm-3.2.16" ]; # Neochat
-        nix.settings = {
-          extra-substituters = [
-            "https://nix-cache.tokidoki.dev/tokidoki"
-          ];
-          extra-trusted-public-keys = [
-            "tokidoki:MD4VWt3kK8Fmz3jkiGoNRJIW31/QAm7l1Dcgz2Xa4hk="
-          ];
-        };
+        nix.settings = self.lib.mkCacheSettings [ config.caches.tokidoki ];
         nixpkgs.overlays = [ inputs.nix-gaming-edge.overlays.default ];
         programs = {
           appimage = {

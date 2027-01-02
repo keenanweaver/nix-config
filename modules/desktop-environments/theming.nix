@@ -28,6 +28,10 @@ let
   };
 in
 {
+  caches.catppuccin = {
+    key = "catppuccin.cachix.org-1:noG/4HkbhJb+lUAdKrph6LaozJvAeEEZj4N732IysmU=";
+    url = "https://catppuccin.cachix.org";
+  };
   flake.modules = {
     homeManager = {
       catppuccin =
@@ -408,14 +412,7 @@ in
             plymouth.enable = false;
           };
           home-manager.sharedModules = [ self.modules.homeManager.catppuccin ];
-          nix.settings = {
-            extra-substituters = [
-              "https://catppuccin.cachix.org"
-            ];
-            extra-trusted-public-keys = [
-              "catppuccin.cachix.org-1:noG/4HkbhJb+lUAdKrph6LaozJvAeEEZj4N732IysmU="
-            ];
-          };
+          nix.settings = self.lib.mkCacheSettings [ config.caches.catppuccin ];
           programs.dconf.enable = true;
         };
       kde =

@@ -1,4 +1,22 @@
+{ self, config, ... }:
+let
+  inherit (config) caches;
+in
 {
+  caches = {
+    nix-community = {
+      key = "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=";
+      url = "https://nix-community.cachix.org";
+    };
+    numtide = {
+      key = "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=";
+      url = "https://cache.numtide.com?priority=50";
+    };
+    thalheim = {
+      key = "cache.thalheim.io-1:R7msbosLEZKrxk/lKxf9BTjOOH7Ax3H0Qj0/6wiHOgc=";
+      url = "https://cache.thalheim.io";
+    };
+  };
   flake.modules.nixos.profile-base =
     { lib, config, ... }:
     {
@@ -13,16 +31,6 @@
             "nix-command"
             "pipe-operators"
           ];
-          extra-substituters = [
-            "https://cache.numtide.com?priority=50"
-            "https://cache.thalheim.io"
-            "https://nix-community.cachix.org"
-          ];
-          extra-trusted-public-keys = [
-            "cache.thalheim.io-1:R7msbosLEZKrxk/lKxf9BTjOOH7Ax3H0Qj0/6wiHOgc="
-            "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-            "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-          ];
           fallback = true;
           keep-going = true;
           log-lines = lib.mkDefault 50;
@@ -33,7 +41,15 @@
             "@wheel"
           ];
           warn-dirty = false;
-        };
+        }
+        // self.lib.mkCacheSettings (
+          with caches;
+          [
+            numtide
+            thalheim
+            nix-community
+          ]
+        );
       };
     };
 }

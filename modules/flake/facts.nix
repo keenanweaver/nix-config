@@ -6,7 +6,7 @@
         assertion = config.host.${fact} != "";
         message = ''
           host.${fact} is required by a profile imported on '${config.networking.hostName}', but is unset.
-          Set it in modules/hosts/${config.networking.hostName}/facts.nix.
+          Set it in modules/hosts/${config.networking.hostName}/host.nix.
         '';
       }) facts;
     modules.nixos.profile-base =

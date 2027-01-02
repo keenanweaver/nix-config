@@ -1,12 +1,19 @@
-{ inputs, lib, ... }:
 {
+  self,
+  inputs,
+  lib,
+  config,
+  ...
+}:
+{
+  # https://github.com/xddxdd/nix-cachyos-kernel?tab=readme-ov-file#binary-cache
+  caches.lantian = {
+    key = "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=";
+    url = "https://cache.lantian.pub/lantian";
+  };
   flake.modules.nixos = {
     cachyos-kernel = {
-      # https://github.com/xddxdd/nix-cachyos-kernel?tab=readme-ov-file#binary-cache
-      nix.settings = {
-        extra-substituters = [ "https://cache.lantian.pub/lantian" ];
-        extra-trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
-      };
+      nix.settings = self.lib.mkCacheSettings [ config.caches.lantian ];
       nixpkgs.overlays = [
         inputs.nix-cachyos-kernel.overlays.pinned
         (final: prev: {
